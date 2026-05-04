@@ -1,0 +1,8 @@
+.vercel
+node_modules/
+desktop-merger/node_modules/
+desktop-merger/dist/
+desktop-merger/build-assets/icon.ico
+desktop-merger/amvisors-merger.exe
+desktop-merger/*.blockmap
+desktop-merger/builder-debug.yml

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+  <rect width="180" height="80" rx="10" fill="#2563eb"/>
+  <text x="35" y="60" font-family="Segoe UI, sans-serif" font-weight="bold" font-size="60" fill="white">Busy</text>
+  <rect x="195" y="0" width="200" height="100" rx="5" fill="#f8fafc" stroke="#2563eb" stroke-width="1"/>
+  <text x="210" y="30" font-family="Segoe UI, sans-serif" font-weight="600" font-size="20" fill="#2563eb">BUSINESS</text>
+  <text x="210" y="55" font-family="Segoe UI, sans-serif" font-weight="600" font-size="20" fill="#2563eb">ACCOUNTING</text>
+  <text x="210" y="80" font-family="Segoe UI, sans-serif" font-weight="600" font-size="20" fill="#2563eb">SOFTWARE</text>
+</svg>

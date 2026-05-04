@@ -1,0 +1,64 @@
+{
+  "name": "amvisors-excel-merger",
+  "version": "2.0.0",
+  "description": "Amvisors Merge Studio - branded Windows desktop app for Excel merging",
+  "author": "Amvisors",
+  "main": "electron-app/main.js",
+  "bin": {
+    "amvisors-merger": "./merge.js"
+  },
+  "scripts": {
+    "start": "node merge.js",
+    "start:cli": "node merge.js",
+    "build:cli": "npx pkg merge.js --targets node18-win-x64 --output amvisors-merger.exe",
+    "dev:desktop": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz",
+    "glob": "^10.3.0"
+  },
+  "devDependencies": {
+    "electron": "^36.3.2",
+    "electron-builder": "^25.1.8"
+  },
+  "pkg": {
+    "assets": [],
+    "targets": ["node18-win-x64"]
+  },
+  "build": {
+    "appId": "com.amvisors.mergestudio",
+    "productName": "Amvisors Merge Studio",
+    "directories": {
+      "buildResources": "build-assets",
+      "output": "dist"
+    },
+    "files": [
+      "electron-app/**/*",
+      "lib/**/*",
+      "merge.js",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Amvisors-Merge-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Amvisors Merge Studio"
+    }
+  }
+}

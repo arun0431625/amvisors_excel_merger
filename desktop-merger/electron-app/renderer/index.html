@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amvisors Merge Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand-block">
+                <div class="brand-mark">A</div>
+                <div>
+                    <p class="eyebrow">Amvisors Desktop Suite</p>
+                    <h1>Merge Studio</h1>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <p class="card-label">Built for operations teams</p>
+                <p class="card-copy">Combine matching sheets from multiple Excel files without browser limits or extra installs.</p>
+            </div>
+
+            <div class="sidebar-metrics">
+                <div>
+                    <span class="metric-label">Flow</span>
+                    <strong>Pick folder -> Merge -> Export</strong>
+                </div>
+                <div>
+                    <span class="metric-label">Output</span>
+                    <strong>Single branded workbook</strong>
+                </div>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <section class="hero-panel">
+                <div>
+                    <p class="eyebrow">Desktop application</p>
+                    <h2>Local Excel merging with a normal software interface</h2>
+                    <p class="hero-copy">Choose where files live, choose where output should go, and run the merge in one click. No terminal, no browser memory crash, no separate Node install on client machines.</p>
+                </div>
+                <div class="version-chip" id="app-version">v-</div>
+            </section>
+
+            <section class="controls-grid">
+                <article class="surface">
+                    <div class="surface-head">
+                        <div>
+                            <p class="eyebrow">Step 1</p>
+                            <h3>Input folder</h3>
+                        </div>
+                        <button class="ghost-btn" id="pick-input">Browse</button>
+                    </div>
+                    <div class="path-field" id="input-folder">No folder selected yet.</div>
+                    <p class="hint">Select the folder that already contains the Excel files you want to combine.</p>
+                    <div class="summary-line" id="input-summary">Waiting for folder selection.</div>
+                </article>
+
+                <article class="surface">
+                    <div class="surface-head">
+                        <div>
+                            <p class="eyebrow">Step 2</p>
+                            <h3>Output folder</h3>
+                        </div>
+                        <button class="ghost-btn" id="pick-output">Choose</button>
+                    </div>
+                    <div class="path-field" id="output-folder">Preparing default location...</div>
+                    <label class="field-label" for="output-file-name">Output file name</label>
+                    <input id="output-file-name" class="text-input" type="text" placeholder="amvisors-merged.xlsx">
+                </article>
+            </section>
+
+            <section class="surface status-surface">
+                <div class="status-topline">
+                    <div>
+                        <p class="eyebrow">Step 3</p>
+                        <h3>Run merge</h3>
+                    </div>
+                    <button class="primary-btn" id="start-merge">Start Merge</button>
+                </div>
+
+                <div class="progress-shell">
+                    <div class="progress-meta">
+                        <span id="progress-message">Ready to merge.</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="status-banner info" id="status-banner">Select at least one folder to get started.</div>
+
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="metric-label">Files processed</span>
+                        <strong id="result-files">-</strong>
+                    </div>
+                    <div class="result-card">
+                        <span class="metric-label">Sheets merged</span>
+                        <strong id="result-sheets">-</strong>
+                    </div>
+                    <div class="result-card">
+                        <span class="metric-label">Rows merged</span>
+                        <strong id="result-rows">-</strong>
+                    </div>
+                    <div class="result-card">
+                        <span class="metric-label">Elapsed time</span>
+                        <strong id="result-time">-</strong>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="ghost-btn" id="show-output" disabled>Show Output File</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

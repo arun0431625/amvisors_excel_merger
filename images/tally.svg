@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+  <path fill="#00529B" d="M10 10h100v100H10z"/>
+  <path fill="#FFCC00" d="M25 25h70v70H25z"/>
+  <text x="125" y="85" font-family="Segoe UI, sans-serif" font-weight="bold" font-size="70" fill="#00529B">Tally</text>
+  <text x="290" y="85" font-family="Segoe UI, sans-serif" font-size="50" fill="#666">Prime</text>
+</svg>

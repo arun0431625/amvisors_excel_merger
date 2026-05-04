@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GB69F57CYJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GB69F57CYJ');
+</script>
+
+    <meta name="google-site-verification" content="GITrhMttneRnmISANR-IBpo9cJwRgxJzVGfin6anATw" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Amvisors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(to bottom, #f8faff, #fff);
+        }
+        .about-hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-hero-img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(11, 19, 43, 0.1);
+        }
+
+        .expertise-section {
+            padding: 100px 0;
+            background: #fff;
+        }
+        .expertise-grid-new {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .expertise-card-new {
+            background: #f8faff;
+            padding: 48px 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(11, 19, 43, 0.05);
+            transition: all 0.3s ease;
+        }
+        .expertise-card-new:hover {
+            transform: translateY(-8px);
+            background: #fff;
+            box-shadow: 0 20px 40px rgba(11, 19, 43, 0.06);
+            border-color: var(--accent-color);
+        }
+        .exp-icon {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 24px;
+            display: block;
+        }
+        .expertise-card-new h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+        }
+        .expertise-card-new p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .abstract-section {
+            background: url('images/abstract.png') center/cover no-repeat;
+            padding: 120px 0;
+            position: relative;
+            color: #fff;
+            border-radius: 40px;
+            margin: 40px 20px;
+            overflow: hidden;
+        }
+        .abstract-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(11, 19, 43, 0.85);
+            z-index: 1;
+        }
+        .abstract-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .abstract-content h2 {
+            font-size: 40px;
+            margin-bottom: 24px;
+            color: var(--accent-color);
+        }
+
+        .pillar-section {
+            padding: 100px 0;
+        }
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .pillar-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(11, 19, 43, 0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        .pillar-icon {
+            font-size: 32px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .methodology-box {
+            background: var(--bg-light);
+            border-radius: 40px;
+            padding: 80px 40px;
+            margin: 60px 0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Amvisors<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="about.html" style="color: var(--accent-color);">About Us</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="tools.html">Tools</a>
+                <a href="blog.html">Blogs</a>
+            </div>
+            <a href="index.html#contact" class="btn-primary nav-cta">Get Started</a>
+            <button class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-grid">
+                <div>
+                    <span class="card-badge" style="margin-bottom: 16px; display: inline-block;">Who We Are</span>
+                    <h1 style="font-size: clamp(32px, 5vw, 52px); margin-bottom: 24px; line-height: 1.1;">Redefining Financial <br><span class="text-gradient">Excellence Globally.</span></h1>
+                    <p style="font-size: 18px; color: var(--text-muted); line-height: 1.8; margin-bottom: 32px;">Amvisors is a tech-forward financial advisory firm specialized in bridging the complex gap between Indian and US taxation frameworks. Beyond compliance, we deliver professional valuation advisory and AI-powered automation — building the complete financial backbone for modern enterprises.</p>
+                    <div style="display: flex; gap: 40px;">
+                        <div>
+                            <h4 style="font-size: 24px; color: var(--primary-color);">2</h4>
+                            <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase;">Jurisdictions</p>
+                        </div>
+                        <div style="width: 1px; background: #eee;"></div>
+                        <div>
+                            <h4 style="font-size: 24px; color: var(--primary-color);">24hr</h4>
+                            <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase;">Response Guarantee</p>
+                        </div>
+                        <div style="width: 1px; background: #eee;"></div>
+                        <div>
+                            <h4 style="font-size: 24px; color: var(--primary-color);">100%</h4>
+                            <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase;">Paperless</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="images/office.png" alt="Modern Office" class="about-hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="expertise-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 class="section-title">Where we <span class="text-gradient">specialize.</span></h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Our technical depth allows us to handle complex scenarios that traditional firms often overlook.</p>
+            </div>
+            
+            <div class="expertise-grid-new">
+                <div class="expertise-card-new">
+                    <i class="ph ph-globe-hemisphere-east exp-icon"></i>
+                    <h3>Cross-Border Expertise</h3>
+                    <p>Deep specialization in DTAA, FBAR/FATCA reporting, and multi-jurisdictional filings for Indian founders and US NRIs.</p>
+                </div>
+                <div class="expertise-card-new">
+                    <i class="ph ph-cloud-arrow-up exp-icon"></i>
+                    <h3>Digital-Native Operations</h3>
+                    <p>We work on your stack. Seamlessly integrating with QuickBooks, Xero, and Zoho to provide real-time financial transparency.</p>
+                </div>
+                <div class="expertise-card-new">
+                    <i class="ph ph-target exp-icon"></i>
+                    <h3>Proactive Compliance</h3>
+                    <p>Strategic tax planning that happens *before* the deadline. We identify risks and opportunities early in the financial year.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract Quote Section -->
+    <section class="abstract-section">
+        <div class="abstract-content">
+            <h2>Financial integrity is <br>the foundation of global scale.</h2>
+            <p style="font-size: 18px; opacity: 0.9;">We act as the trusted bridge, ensuring your compliance is never a hurdle to your growth.</p>
+        </div>
+    </section>
+
+    <!-- Pillars Section -->
+    <section class="pillar-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 class="section-title">Our Core <span class="text-gradient">Principles.</span></h2>
+            </div>
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <i class="ph ph-shield-check pillar-icon"></i>
+                    <h4>Precision</h4>
+                    <p>A rigorous double-review process for every audit and return we handle. Accuracy is our baseline.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="ph ph-lightning pillar-icon"></i>
+                    <h4>Velocity</h4>
+                    <p>We believe speed is a feature. Our 24-hour response protocol ensures you're never left waiting.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="ph ph-handshake pillar-icon"></i>
+                    <h4>Transparency</h4>
+                    <p>Clear, upfront pricing and honest advice. No gatekeeping, no surprises.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Methodology -->
+    <section class="container" style="padding-bottom: 100px;">
+        <div class="methodology-box">
+            <div style="text-align: center;">
+                <h2 class="section-title">The Amvisors <span class="text-gradient">Way.</span></h2>
+                <div style="display: flex; justify-content: center; gap: 60px; margin-top: 50px; flex-wrap: wrap;">
+                    <div style="text-align: center; max-width: 150px;">
+                        <h3 style="font-size: 32px; color: var(--accent-color);">01</h3>
+                        <p style="font-weight: 700; color: var(--primary-color);">Discovery</p>
+                    </div>
+                    <div style="text-align: center; max-width: 150px;">
+                        <h3 style="font-size: 32px; color: var(--accent-color);">02</h3>
+                        <p style="font-weight: 700; color: var(--primary-color);">Planning</p>
+                    </div>
+                    <div style="text-align: center; max-width: 150px;">
+                        <h3 style="font-size: 32px; color: var(--accent-color);">03</h3>
+                        <p style="font-weight: 700; color: var(--primary-color);">Execution</p>
+                    </div>
+                    <div style="text-align: center; max-width: 150px;">
+                        <h3 style="font-size: 32px; color: var(--accent-color);">04</h3>
+                        <p style="font-weight: 700; color: var(--primary-color);">Monitoring</p>
+                    </div>
+                </div>
+                <div style="margin-top: 60px;">
+                    <a href="index.html#contact" class="btn-primary">Experience the Difference</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Amvisors<span>.</span></a>
+                <p>Premium accounting and taxation services for the modern enterprise.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="why-us.html">Why Us</a>
+                    <a href="tools.html">Tools</a>
+                    <a href="blog.html">Blogs</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amvisors. All rights reserved. <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms of Service</a> | <a href="disclaimer.html">Disclaimer</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

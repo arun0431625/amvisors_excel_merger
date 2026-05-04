@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GB69F57CYJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GB69F57CYJ');
+</script>
+
+    <meta name="google-site-verification" content="GITrhMttneRnmISANR-IBpo9cJwRgxJzVGfin6anATw" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Hub | Amvisors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Amvisors<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About Us</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="tools.html">Tools</a>
+                <a href="blog.html" style="color: var(--accent-color);">Blogs</a>
+            </div>
+            <a href="login.html" class="btn-primary nav-cta">Get Started</a>
+            <button class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Knowledge Hub</h1>
+        <p>Insights on Indian Taxation, Global Compliance, and Finance.</p>
+    </header>
+
+    <!-- Blog & Calendar Section -->
+    <section class="section-padding">
+        <div class="container blog-container">
+            <!-- Sidebar: Calendar & categories -->
+            <aside class="blog-sidebar">
+                <!-- Compliance Calendar -->
+                <div class="widget calendar-widget">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3>Compliance Calendar</h3>
+                        <div class="cal-toggle" style="display: flex; background: var(--bg-light); padding: 4px; border-radius: 50px; border: 1px solid rgba(0,0,0,0.05);">
+                            <button id="cal-mode-in" class="cal-mode-btn active" style="padding: 4px 12px; border-radius: 50px; border: none; font-size: 11px; font-weight: 700; cursor: pointer;">IN</button>
+                            <button id="cal-mode-us" class="cal-mode-btn" style="padding: 4px 12px; border-radius: 50px; border: none; font-size: 11px; font-weight: 700; cursor: pointer; background: transparent;">US</button>
+                        </div>
+                    </div>
+                    <div class="calendar-controls">
+                        <button id="cal-prev" class="cal-btn"><i class="ph ph-caret-left"></i></button>
+                        <span id="cal-month-year" class="cal-title">March 2026</span>
+                        <button id="cal-next" class="cal-btn"><i class="ph ph-caret-right"></i></button>
+                    </div>
+                    <div class="calendar-grid-header">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                    </div>
+                    <div id="calendar-days" class="calendar-grid">
+                        <!-- JS injected days -->
+                    </div>
+                    <div id="calendar-details" class="calendar-details hidden">
+                        <h4 id="cal-selected-date">Selected Date</h4>
+                        <ul id="cal-events-list">
+                            <!-- Events injected here -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="widget categories-widget">
+                    <h3>Categories</h3>
+                    <ul class="cat-list">
+                        <li><a href="#">Taxation in India (GST & IT) <span>(12)</span></a></li>
+                        <li><a href="#">Global Taxation & Accounting <span>(8)</span></a></li>
+                        <li><a href="#">Corporate Law & MCA <span>(5)</span></a></li>
+                        <li><a href="#">Recent Industry Events <span>(14)</span></a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Articles -->
+            <main class="blog-articles">
+                <!-- Post 1 -->
+                <article class="blog-post">
+                    <div class="blog-meta"><span class="badge badge-accent">Taxation in India</span> • Mar 15, 2026</div>
+                    <h2>Recent Updates in GST Input Tax Credit Rules</h2>
+                    <p class="blog-excerpt">An overview of the latest notifications regarding ITC matching and filing requirements for the new financial year...</p>
+                    <a href="gst-updates-2026.html" class="btn-link">Read Full Article <i class="ph ph-arrow-right"></i></a>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="blog-post">
+                    <div class="blog-meta"><span class="badge badge-primary">Global Taxation</span> • Mar 10, 2026</div>
+                    <h2>Navigating US Expat Taxes for Indian Professionals</h2>
+                    <p class="blog-excerpt">Understanding FBAR, FATCA, and the substantial presence test for non-residents working remotely across borders...</p>
+                    <a href="us-expat-taxes.html" class="btn-link">Read Full Article <i class="ph ph-arrow-right"></i></a>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="blog-post">
+                    <div class="blog-meta"><span class="badge badge-gray">Recent Events</span> • Feb 28, 2026</div>
+                    <h2>Impact of the Union Budget on Metro Startups</h2>
+                    <p class="blog-excerpt">Key takeaways from the finance minister's announcements impacting Angel Tax, ESOPs, and compliance burden...</p>
+                    <a href="union-budget-startups.html" class="btn-link">Read Full Article <i class="ph ph-arrow-right"></i></a>
+                </article>
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Amvisors<span>.</span></a>
+                <p>Premium accounting and taxation services for the modern enterprise.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="why-us.html">Why Us</a>
+                    <a href="tools.html">Tools</a>
+                    <a href="blog.html">Blogs</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amvisors. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Placeholder -->
+    <div class="chatbot-widget" id="chatbot-toggle">
+        <i class="ph ph-chat-circle-dots"></i>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

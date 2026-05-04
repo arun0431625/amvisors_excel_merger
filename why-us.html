@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GB69F57CYJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GB69F57CYJ');
+</script>
+
+    <meta name="google-site-verification" content="GITrhMttneRnmISANR-IBpo9cJwRgxJzVGfin6anATw" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Us | Amvisors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Why Us Specific Styles */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 50px;
+        }
+        .diff-card {
+            background: #fff;
+            border: 1px solid rgba(11, 19, 43, 0.08);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .diff-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(11, 19, 43, 0.05);
+        }
+        .diff-icon {
+            font-size: 32px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        .diff-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .diff-card p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            background: var(--bg-light);
+            padding: 100px 0;
+        }
+        .comp-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(11, 19, 43, 0.05);
+        }
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .comp-table th, .comp-table td {
+            padding: 24px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .comp-table th {
+            background: var(--primary-color);
+            color: #fff;
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+        .comp-table .feature-col {
+            font-weight: 600;
+            color: var(--primary-color);
+            width: 30%;
+        }
+        .comp-table .others-col {
+            color: var(--text-muted);
+            width: 35%;
+        }
+        .comp-table .amvisors-col {
+            background: rgba(212, 175, 55, 0.03);
+            font-weight: 600;
+            color: var(--primary-color);
+            width: 35%;
+        }
+        .comp-table tr:last-child td {
+            border-bottom: none;
+        }
+        .check-icon { color: #27ae60; font-size: 18px; margin-right: 8px; }
+        .cross-icon { color: #e74c3c; font-size: 18px; margin-right: 8px; }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Amvisors<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About Us</a>
+                <a href="why-us.html" style="color: var(--accent-color);">Why Us</a>
+                <a href="tools.html">Tools</a>
+                <a href="blog.html">Blogs</a>
+            </div>
+            <a href="index.html#contact" class="btn-primary nav-cta">Get Started</a>
+            <button class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header" style="text-align: center; padding: 100px 20px 40px;">
+        <span class="card-badge" style="margin: 0 auto 16px; display: block; width: fit-content; padding: 4px 12px; border-radius: 100px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(212, 175, 55, 0.1); color: var(--accent-color);">The Amvisors Difference</span>
+        <h1 style="font-size: clamp(36px, 5vw, 56px); margin-bottom: 20px;">Not just another CA firm. <br><span class="text-gradient">Here's the proof.</span></h1>
+        <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted); font-size: 18px;">We know every firm says they're different. Instead of claims, <br>here's what we actually do differently — honest and verifiable.</p>
+    </header>
+
+    <!-- Differentiators Section -->
+    <section class="section-padding bg-main" style="background: #fff;">
+        <div class="container">
+            <div class="diff-grid">
+                <!-- 1 -->
+                <div class="diff-card">
+                    <i class="ph ph-globe-hemisphere-east diff-icon"></i>
+                    <h3>Genuinely Cross-Border</h3>
+                    <p>Both our founders have hands-on US tax filing experience. We've done FBAR filings, 1040-NR, and DTAA analysis ourselves — not just through "partners."</p>
+                </div>
+                <!-- 2 -->
+                <div class="diff-card">
+                    <i class="ph ph-timer diff-icon"></i>
+                    <h3>24hr Reply Guarantee</h3>
+                    <p>Not "we'll get back to you." We have a 24-hour response commitment on all queries via WhatsApp or Email. No more wondering if your CA saw your message.</p>
+                </div>
+                <!-- 3 -->
+                <div class="diff-card">
+                    <i class="ph ph-desktop diff-icon"></i>
+                    <h3>We Adapt to Your Stack</h3>
+                    <p>QuickBooks, Xero, Tally, Zoho — we don't ask you to change your system. We work on the tools you already use, ensuring no migration friction.</p>
+                </div>
+                <!-- 4 -->
+                <div class="diff-card">
+                    <i class="ph ph-lightbulb diff-icon"></i>
+                    <h3>Proactive Planning</h3>
+                    <p>We send you a personalized tax planning note before the season starts. Because the best tax advice happens before the filing, not after.</p>
+                </div>
+                <!-- 5 -->
+                <div class="diff-card">
+                    <i class="ph ph-chats-circle diff-icon"></i>
+                    <h3>No Interns. Direct Access.</h3>
+                    <p>Every client is handled directly by a founder. No junior associates with no context. You talk to the experts, every single time.</p>
+                </div>
+                <!-- 6 -->
+                <div class="diff-card">
+                    <i class="ph ph-tag diff-icon"></i>
+                    <h3>Fixed Fees Upfront</h3>
+                    <p>No hourly billing surprises. We quote a fixed fee for a clear scope before we start. You know the cost down to the last rupee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 class="section-title">How we <span class="text-gradient">stack up.</span></h2>
+            </div>
+            
+            <div class="comp-container">
+                <table class="comp-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Traditional CA Firm</th>
+                            <th>Amvisors</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="feature-col">US + India Expertise</td>
+                            <td class="others-col">Limited / "Outsourced"</td>
+                            <td class="amvisors-col"><i class="ph-fill ph-check-circle check-icon"></i> Specialized & In-house</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Response Time</td>
+                            <td class="others-col">2-3 Weeks Average</td>
+                            <td class="amvisors-col"><i class="ph-fill ph-check-circle check-icon"></i> Guaranteed 24 Hours</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Software Support</td>
+                            <td class="others-col">Tally / Manual Only</td>
+                            <td class="amvisors-col"><i class="ph-fill ph-check-circle check-icon"></i> 8+ Modern Platforms</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Pricing Model</td>
+                            <td class="others-col">Vague / Hourly Surprise</td>
+                            <td class="amvisors-col"><i class="ph-fill ph-check-circle check-icon"></i> Fixed Upfront Quote</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Client Access</td>
+                            <td class="others-col">Talk to Juniors</td>
+                            <td class="amvisors-col"><i class="ph-fill ph-check-circle check-icon"></i> Direct Founder Access</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Cloud First</td>
+                            <td class="others-col">Physical Documents</td>
+                            <td class="amvisors-col"><i class="ph-fill ph-check-circle check-icon"></i> 100% Paperless & Secure</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-padding bg-main" style="background: #fff; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 32px; margin-bottom: 20px;">Ready to switch to a better partner?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 32px;">Book a free 30-minute discovery call with our founders.</p>
+            <a href="index.html#contact" class="btn-primary">Schedule My Call</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Amvisors<span>.</span></a>
+                <p>Premium accounting and taxation services for the modern enterprise.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="why-us.html">Why Us</a>
+                    <a href="tools.html">Tools</a>
+                    <a href="blog.html">Blogs</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amvisors. All rights reserved. <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms of Service</a> | <a href="disclaimer.html">Disclaimer</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

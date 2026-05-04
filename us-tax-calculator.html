@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GB69F57CYJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GB69F57CYJ');
+</script>
+
+    <meta name="google-site-verification" content="GITrhMttneRnmISANR-IBpo9cJwRgxJzVGfin6anATw" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Federal Tax Calculator 2026 | Amvisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFBFD;
+    --surface: #FFFFFF;
+    --surface2: #F4F5F8;
+    --border: rgba(11,19,43,0.1);
+    --accent: #0B132B;
+    --accent2: #D4AF37;
+    --gold: #D4AF37;
+    --text: #0B132B;
+    --muted: #6B7280;
+    --danger: #DC2626;
+    --bracket-colors: #0B132B, #D4AF37, #2563EB, #059669, #7C3AED, #DC2626, #EA580C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-brand {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-brand span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 56px 20px 36px;
+    background: radial-gradient(ellipse 800px 400px at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.3);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero p {
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 24px;
+    font-size: 15.5px;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+
+  .tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-blue { background: rgba(79,156,249,0.15); }
+  .icon-green { background: rgba(56,201,142,0.15); }
+  .icon-gold { background: rgba(212,168,67,0.15); }
+
+  .card-title { font-weight: 600; font-size: 15px; }
+  .card-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  .card-body { padding: 24px; }
+
+  /* FORM ELEMENTS */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #D4AF37;
+    margin-bottom: 12px;
+    margin-top: 4px;
+  }
+
+  .field { margin-bottom: 16px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .filing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filing-btn {
+    padding: 10px 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface2);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.18s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .filing-btn:hover { border-color: var(--gold); color: var(--text); }
+  .filing-btn.active {
+    border-color: var(--gold);
+    background: rgba(212,175,55,0.1);
+    color: #0B132B;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  input[type="number"], input[type="text"] {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px 10px 30px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button { display: none; }
+
+  input[type="number"]:focus, input[type="text"]:focus {
+    border-color: var(--gold);
+    background: rgba(212,175,55,0.04);
+  }
+
+  .toggle-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface2);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.18s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .toggle-btn.active {
+    border-color: var(--gold);
+    background: rgba(212,175,55,0.1);
+    color: #0B132B;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  .calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: #0B132B;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    margin-top: 4px;
+    letter-spacing: 0.2px;
+  }
+
+  .calc-btn:hover { background: #1a2444; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(11,19,43,0.2); }
+  .calc-btn:active { transform: translateY(0); }
+
+  /* RESULTS */
+  .results-panel { display: none; }
+  .results-panel.visible { display: block; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .stat-box.blue::before { background: #0B132B; }
+  .stat-box.green::before { background: #D4AF37; }
+  .stat-box.gold::before { background: #2563EB; }
+  .stat-box.red::before { background: var(--danger); }
+
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .stat-value { font-family: 'Outfit', sans-serif; font-size: 24px; color: var(--text); letter-spacing: -0.5px; }
+  .stat-value.accent { color: var(--accent); }
+  .stat-value.green { color: var(--accent2); }
+  .stat-value.gold { color: var(--gold); }
+
+  /* BREAKDOWN TABLE */
+  .breakdown-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+
+  .breakdown-table th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .breakdown-table td {
+    padding: 10px 10px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(37,42,56,0.5);
+    vertical-align: middle;
+  }
+
+  .bracket-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+
+  .rate-badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .bar-cell { padding: 10px 10px; }
+
+  .mini-bar {
+    height: 6px;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+    min-width: 2px;
+  }
+
+  /* BRACKET VIZ */
+  .bracket-viz {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+
+  .viz-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 14px;
+  }
+
+  .bracket-stack {
+    display: flex;
+    height: 36px;
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+
+  .bracket-segment {
+    height: 100%;
+    transition: width 0.6s ease;
+    position: relative;
+    min-width: 0;
+    border-radius: 3px;
+  }
+
+  .bracket-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* FICA SECTION */
+  .fica-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(37,42,56,0.5);
+    font-size: 13.5px;
+  }
+
+  .fica-row:last-child { border-bottom: none; }
+  .fica-label { color: var(--muted); }
+  .fica-value { font-weight: 600; }
+
+  /* SUMMARY BOX */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(11,19,43,0.04), rgba(212,175,55,0.06));
+    border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .summary-total-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+  .summary-total { font-family: 'Outfit', sans-serif; font-size: 36px; color: #0B132B; letter-spacing: -1px; margin-bottom: 4px; }
+  .summary-note { font-size: 12px; color: var(--muted); }
+
+  .take-home-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(11,19,43,0.1);
+  }
+
+  .take-home-label { font-size: 13px; color: var(--muted); }
+  .take-home-value { font-family: 'Outfit', sans-serif; font-size: 22px; color: #D4AF37; }
+
+  /* CTA */
+  .cta-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .cta-box h3 { font-family: 'Outfit', sans-serif; font-size: 20px; margin-bottom: 6px; }
+  .cta-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .cta-btn {
+    display: inline-block;
+    padding: 11px 24px;
+    background: #D4AF37;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .cta-btn:hover { background: #C09B30; transform: translateY(-1px); }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+
+  .print-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    margin-top: 12px;
+    width: fit-content;
+  }
+
+  .print-btn:hover { border-color: var(--gold); color: var(--text); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+  }
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  .empty-state h3 { font-size: 16px; color: var(--text); margin-bottom: 8px; opacity: 0.7; }
+  .empty-state p { font-size: 13px; }
+
+  /* INFO TIP */
+  .info-tip {
+    background: rgba(212,175,55,0.06);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .info-tip strong { color: #0B132B; font-weight:700; }
+
+  @media print {
+    nav, .calc-btn, .print-btn, .cta-box { display: none !important; }
+    body { background: white; color: black; }
+    .card { border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">Amvisors<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="tools.html">Tools</a>
+    <a href="blog.html">Blogs</a>
+    <a href="index.html#contact">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Tax Year 2026</div>
+  <h1>US Federal Tax <em>Calculator</em></h1>
+  <p>Accurate federal income tax estimates using 2026 IRS brackets — with FICA, self-employment tax, and deduction breakdowns.</p>
+  <div class="hero-tags">
+    <span class="tag">Federal Income Tax 2026</span>
+    <span class="tag">FICA / Payroll Tax</span>
+    <span class="tag">Self-Employment Tax</span>
+    <span class="tag">W-2 & 1099 Friendly</span>
+    <span class="tag">All Filing Statuses</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- LEFT: INPUT PANEL -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🏛️</div>
+        <div>
+          <div class="card-title">Your Tax Information</div>
+          <div class="card-sub">Tax Year 2026 · IRS Revenue Procedure 2025-32</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Filing Status -->
+        <div class="section-label">Filing Status</div>
+        <div class="filing-grid">
+          <button class="filing-btn active" onclick="setFiling('single', this)">Single</button>
+          <button class="filing-btn" onclick="setFiling('mfj', this)">Married Filing Jointly</button>
+          <button class="filing-btn" onclick="setFiling('mfs', this)">Married Filing Separately</button>
+          <button class="filing-btn" onclick="setFiling('hoh', this)">Head of Household</button>
+        </div>
+
+        <!-- Income -->
+        <div class="section-label">Income Sources</div>
+
+        <div class="field">
+          <label>W-2 Wages / Salary</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="w2Income" placeholder="0" min="0" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Self-Employment / Freelance / 1099 Income</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="seIncome" placeholder="0" min="0" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Other Income (Interest, Dividends, Rental, etc.)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="otherIncome" placeholder="0" min="0" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Pre-Tax Deductions -->
+        <div class="section-label">Pre-Tax Deductions (Above-the-Line)</div>
+        <div class="info-tip">These reduce your <strong>Adjusted Gross Income (AGI)</strong> before the standard deduction is applied.</div>
+
+        <div class="field">
+          <label>401(k) / 403(b) Contributions (max $24,500 in 2026)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="retirement401k" placeholder="0" min="0" max="24500" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Traditional IRA Contributions (max $7,500 in 2026)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="ira" placeholder="0" min="0" max="7500" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>HSA Contributions (Self: max $4,300 · Family: max $8,550)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="hsa" placeholder="0" min="0" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Student Loan Interest Paid (max $2,500)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="studentLoan" placeholder="0" min="0" max="2500" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Deduction Type -->
+        <div class="section-label">Federal Deduction Method</div>
+        <div class="toggle-row">
+          <button class="toggle-btn active" id="stdBtn" onclick="setDeduction('standard', this)">Standard Deduction</button>
+          <button class="toggle-btn" id="itemBtn" onclick="setDeduction('itemized', this)">Itemized Deduction</button>
+        </div>
+
+        <div id="itemizedField" class="field" style="display:none;">
+          <label>Total Itemized Deductions (Mortgage Interest, State Tax, Charity, etc.)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="itemizedAmt" placeholder="0" min="0" oninput="resetResults()">
+          </div>
+        </div>
+
+        <div id="stdDeductionNote" class="info-tip">
+          2026 Standard Deduction: <strong id="stdNote">$16,100 (Single)</strong>
+        </div>
+
+        <!-- Tax Credits -->
+        <div class="divider"></div>
+        <div class="section-label">Tax Credits (Optional)</div>
+        <div class="field">
+          <label>Child Tax Credit (up to $2,200 per qualifying child in 2026)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="childCredit" placeholder="0" min="0" oninput="resetResults()">
+          </div>
+        </div>
+        <div class="field">
+          <label>Other Federal Tax Credits (EV, Education, Foreign Tax, etc.)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="otherCredits" placeholder="0" min="0" oninput="resetResults()">
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">Calculate My US Tax →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: RESULTS PANEL -->
+  <div>
+
+    <!-- Empty State -->
+    <div class="card" id="emptyCard">
+      <div class="card-body">
+        <div class="empty-state">
+          <div class="empty-icon">🧮</div>
+          <h3>Enter your income details</h3>
+          <p>Fill in your income and deductions on the left, then click Calculate to see your complete federal tax breakdown.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-panel" id="resultsPanel">
+
+      <!-- Summary Box -->
+      <div class="card" id="summaryCard">
+        <div class="card-header">
+          <div class="card-icon icon-blue">📊</div>
+          <div>
+            <div class="card-title">Tax Summary</div>
+            <div class="card-sub" id="resultSubtitle">Tax Year 2026</div>
+          </div>
+        </div>
+        <div class="card-body">
+
+          <div class="summary-box">
+            <div class="summary-total-label">Total Federal Tax Liability</div>
+            <div class="summary-total" id="totalTaxDisplay">$0</div>
+            <div class="summary-note" id="effectiveRateDisplay">Effective Rate: 0.00%</div>
+            <div class="take-home-row">
+              <div class="take-home-label">Estimated Take-Home Pay</div>
+              <div class="take-home-value" id="takeHomeDisplay">$0</div>
+            </div>
+          </div>
+
+          <!-- 4 key stats -->
+          <div class="stat-row">
+            <div class="stat-box blue">
+              <div class="stat-label">Federal Income Tax</div>
+              <div class="stat-value accent" id="fedTaxStat">$0</div>
+            </div>
+            <div class="stat-box green">
+              <div class="stat-label">FICA (Payroll) Tax</div>
+              <div class="stat-value green" id="ficaStat">$0</div>
+            </div>
+            <div class="stat-box gold">
+              <div class="stat-label">Taxable Income</div>
+              <div class="stat-value gold" id="taxableIncomeStat">$0</div>
+            </div>
+            <div class="stat-box blue">
+              <div class="stat-label">Marginal Rate</div>
+              <div class="stat-value accent" id="marginalStat">0%</div>
+            </div>
+          </div>
+
+          <!-- Bracket Visualization -->
+          <div class="bracket-viz">
+            <div class="viz-title">Income Across Tax Brackets</div>
+            <div class="bracket-stack" id="bracketStack"></div>
+            <div class="bracket-legend" id="bracketLegend"></div>
+          </div>
+
+          <!-- Bracket Breakdown Table -->
+          <div class="section-label">Federal Bracket-by-Bracket Breakdown</div>
+          <table class="breakdown-table">
+            <thead>
+              <tr>
+                <th>Bracket</th>
+                <th>Taxable Amount</th>
+                <th>Tax Owed</th>
+                <th>Weight</th>
+              </tr>
+            </thead>
+            <tbody id="bracketTableBody"></tbody>
+            <tfoot>
+              <tr style="border-top: 2px solid #0B132B; font-weight: 600;">
+                <td style="padding: 12px 10px; font-size: 13px;">Total Federal Tax</td>
+                <td id="footTaxableAmt" style="padding: 12px 10px; font-size: 13px;"></td>
+                <td id="footTaxOwed" style="padding: 12px 10px; font-size: 13px; color: var(--accent)"></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- FICA / Payroll -->
+      <div class="card" id="ficaCard" style="margin-top: 16px;">
+        <div class="card-header">
+          <div class="card-icon icon-green">💼</div>
+          <div>
+            <div class="card-title">FICA / Payroll Taxes</div>
+            <div class="card-sub">Social Security & Medicare</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="ficaBreakdown"></div>
+          <div id="seTaxSection" style="display:none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div class="section-label" style="color: var(--gold)">Self-Employment Tax (Schedule SE)</div>
+            <div id="seTaxBreakdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Income Composition -->
+      <div class="card" id="incomeCard" style="margin-top: 16px;">
+        <div class="card-header">
+          <div class="card-icon icon-gold">📋</div>
+          <div>
+            <div class="card-title">Adjusted Gross Income Walkthrough</div>
+            <div class="card-sub">How we arrived at your taxable income</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="agiWalkthrough"></div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-box" style="margin-top: 16px;">
+        <h3>Want expert help?</h3>
+        <p>Our CAs handle US federal & state filings, FBAR/FATCA compliance, and cross-border tax structuring for Indian professionals and NRIs.</p>
+        <a href="index.html#contact" class="cta-btn">Book a Free Consultation →</a>
+      </div>
+
+      <div class="disclaimer">
+        ⚠️ <strong>Disclaimer:</strong> This calculator provides estimates for <strong>federal income tax only</strong> using 2026 IRS brackets (Revenue Procedure 2025-32). It does not include state income taxes, the Alternative Minimum Tax (AMT), capital gains tax (which uses separate rates), Net Investment Income Tax (NIIT), or other surtaxes. Results are for educational purposes only. Please consult a qualified CPA or tax professional for advice specific to your situation.
+        <br><br>
+        <strong>FICA Note:</strong> Social Security tax applies to W-2 wages up to $176,100 (estimated 2026 wage base). Your employer pays a matching 6.2%, not reflected here.
+      </div>
+
+      <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── 2026 TAX DATA ──────────────────────────────────────────────────────────
+  const BRACKETS = {
+    single: [
+      { min: 0,      max: 12400,   rate: 0.10 },
+      { min: 12400,  max: 50600,   rate: 0.12 },
+      { min: 50600,  max: 107000,  rate: 0.22 },
+      { min: 107000, max: 204000,  rate: 0.24 },
+      { min: 204000, max: 258000,  rate: 0.32 },
+      { min: 258000, max: 616000,  rate: 0.35 },
+      { min: 616000, max: Infinity,rate: 0.37 }
+    ],
+    mfj: [
+      { min: 0,      max: 24800,   rate: 0.10 },
+      { min: 24800,  max: 101200,  rate: 0.12 },
+      { min: 101200, max: 214000,  rate: 0.22 },
+      { min: 214000, max: 408000,  rate: 0.24 },
+      { min: 408000, max: 516000,  rate: 0.32 },
+      { min: 516000, max: 740000,  rate: 0.35 },
+      { min: 740000, max: Infinity,rate: 0.37 }
+    ],
+    mfs: [
+      { min: 0,      max: 12400,   rate: 0.10 },
+      { min: 12400,  max: 50600,   rate: 0.12 },
+      { min: 50600,  max: 107000,  rate: 0.22 },
+      { min: 107000, max: 204000,  rate: 0.24 },
+      { min: 204000, max: 258000,  rate: 0.32 },
+      { min: 258000, max: 370000,  rate: 0.35 },
+      { min: 370000, max: Infinity,rate: 0.37 }
+    ],
+    hoh: [
+      { min: 0,      max: 18650,   rate: 0.10 },
+      { min: 18650,  max: 67750,   rate: 0.12 },
+      { min: 67750,  max: 107000,  rate: 0.22 },
+      { min: 107000, max: 204000,  rate: 0.24 },
+      { min: 204000, max: 258000,  rate: 0.32 },
+      { min: 258000, max: 616000,  rate: 0.35 },
+      { min: 616000, max: Infinity,rate: 0.37 }
+    ]
+  };
+
+  const STD_DEDUCTIONS = { single: 16100, mfj: 32200, mfs: 16100, hoh: 24150 };
+  const STD_NOTES = {
+    single: '$16,100 (Single)',
+    mfj: '$32,200 (Married Filing Jointly)',
+    mfs: '$16,100 (Married Filing Separately)',
+    hoh: '$24,150 (Head of Household)'
+  };
+
+  const SS_WAGE_BASE = 176100;
+  const SS_RATE = 0.062;
+  const MEDICARE_RATE = 0.0145;
+  const ADD_MEDICARE_RATE = 0.009;
+  const ADD_MEDICARE_THRESHOLD = { single: 200000, mfj: 250000, mfs: 125000, hoh: 200000 };
+
+  const BRACKET_COLORS = ['#0B132B','#D4AF37','#2563EB','#059669','#7C3AED','#DC2626','#EA580C'];
+
+  // ─── STATE ───────────────────────────────────────────────────────────────────
+  let currentFiling = 'single';
+  let currentDeduction = 'standard';
+
+  function setFiling(status, btn) {
+    currentFiling = status;
+    document.querySelectorAll('.filing-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('stdNote').textContent = STD_NOTES[status];
+    resetResults();
+  }
+
+  function setDeduction(type, btn) {
+    currentDeduction = type;
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('itemizedField').style.display = type === 'itemized' ? 'block' : 'none';
+    document.getElementById('stdDeductionNote').style.display = type === 'standard' ? 'block' : 'none';
+    resetResults();
+  }
+
+  function resetResults() {
+    document.getElementById('emptyCard').style.display = 'block';
+    document.getElementById('resultsPanel').classList.remove('visible');
+  }
+
+  // ─── CORE CALCULATION ────────────────────────────────────────────────────────
+  function calculate() {
+    const w2 = parseFloat(document.getElementById('w2Income').value) || 0;
+    const se = parseFloat(document.getElementById('seIncome').value) || 0;
+    const other = parseFloat(document.getElementById('otherIncome').value) || 0;
+    const k401 = Math.min(parseFloat(document.getElementById('retirement401k').value) || 0, 24500);
+    const ira = Math.min(parseFloat(document.getElementById('ira').value) || 0, 7500);
+    const hsa = parseFloat(document.getElementById('hsa').value) || 0;
+    const sl = Math.min(parseFloat(document.getElementById('studentLoan').value) || 0, 2500);
+    const childCredit = parseFloat(document.getElementById('childCredit').value) || 0;
+    const otherCredits = parseFloat(document.getElementById('otherCredits').value) || 0;
+    const itemizedAmt = parseFloat(document.getElementById('itemizedAmt').value) || 0;
+
+    const grossIncome = w2 + se + other;
+    if (grossIncome <= 0) {
+      alert('Please enter at least one income source.');
+      return;
+    }
+
+    // SE Tax calculation (deduct 50% from AGI)
+    const netSEIncome = se * 0.9235;
+    const seTax = netSEIncome * 0.153;
+    const seDeduction = seTax * 0.5;
+
+    // AGI
+    const adjustments = k401 + ira + hsa + sl + seDeduction;
+    const agi = Math.max(0, grossIncome - adjustments);
+
+    // Federal deduction
+    const stdDed = STD_DEDUCTIONS[currentFiling];
+    let deduction;
+    if (currentDeduction === 'standard') {
+      deduction = stdDed;
+    } else {
+      deduction = Math.max(itemizedAmt, 0);
+    }
+
+    const taxableIncome = Math.max(0, agi - deduction);
+
+    // Federal tax
+    const brackets = BRACKETS[currentFiling];
+    let federalTax = 0;
+    const bracketBreakdown = [];
+
+    for (const b of brackets) {
+      const amt = Math.max(0, Math.min(taxableIncome, b.max) - b.min);
+      const tax = amt * b.rate;
+      if (amt > 0 || b.min < taxableIncome) {
+        bracketBreakdown.push({ rate: b.rate, amount: amt, tax });
+      }
+      federalTax += tax;
+    }
+
+    // Tax credits (reduce federal tax dollar-for-dollar)
+    const totalCredits = childCredit + otherCredits;
+    federalTax = Math.max(0, federalTax - totalCredits);
+
+    // FICA for W-2
+    const ssWages = Math.min(w2, SS_WAGE_BASE);
+    const ssTax = ssWages * SS_RATE;
+    const medicareTax = w2 * MEDICARE_RATE;
+    const addMedicare = Math.max(0, w2 - ADD_MEDICARE_THRESHOLD[currentFiling]) * ADD_MEDICARE_RATE;
+    const ficaTotal = ssTax + medicareTax + addMedicare;
+
+    // Totals
+    const totalTax = federalTax + ficaTotal + (se > 0 ? seTax : 0);
+    const takeHome = grossIncome - totalTax;
+    const effectiveRate = grossIncome > 0 ? (federalTax / grossIncome) * 100 : 0;
+    const marginalBracket = brackets.find(b => taxableIncome >= b.min && taxableIncome < b.max) || brackets[brackets.length - 1];
+
+    // ─── RENDER ─────────────────────────────────────────────────────────────
+    renderSummary({ federalTax, ficaTotal, seTax: se > 0 ? seTax : 0, totalTax, takeHome, effectiveRate, taxableIncome, marginalBracket, grossIncome, currentFiling });
+    renderBrackets(bracketBreakdown, taxableIncome);
+    renderFICA({ w2, ssWages, ssTax, medicareTax, addMedicare, ficaTotal });
+    if (se > 0) renderSETax({ se, netSEIncome, seTax, seDeduction });
+    document.getElementById('seTaxSection').style.display = se > 0 ? 'block' : 'none';
+    renderAGI({ grossIncome, w2, se, other, k401, ira, hsa, sl, seDeduction, adjustments, agi, deduction, taxableIncome, currentDeduction, stdDed, totalCredits });
+
+    document.getElementById('emptyCard').style.display = 'none';
+    document.getElementById('resultsPanel').classList.add('visible');
+
+    // Scroll to results on mobile
+    if (window.innerWidth < 860) {
+      document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function fmt(n) {
+    if (n === Infinity || n >= 1e9) return '∞';
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function fmtPct(n) {
+    return (n * 100).toFixed(0) + '%';
+  }
+
+  function renderSummary({ federalTax, ficaTotal, seTax, totalTax, takeHome, effectiveRate, taxableIncome, marginalBracket, grossIncome, currentFiling }) {
+    const filingNames = { single: 'Single', mfj: 'Married Filing Jointly', mfs: 'Married Filing Separately', hoh: 'Head of Household' };
+    document.getElementById('resultSubtitle').textContent = `Tax Year 2026 · ${filingNames[currentFiling]}`;
+    document.getElementById('totalTaxDisplay').textContent = fmt(totalTax);
+    document.getElementById('effectiveRateDisplay').textContent = `Effective Federal Rate: ${effectiveRate.toFixed(2)}% · Gross Income: ${fmt(grossIncome)}`;
+    document.getElementById('takeHomeDisplay').textContent = fmt(takeHome);
+    document.getElementById('fedTaxStat').textContent = fmt(federalTax);
+    document.getElementById('ficaStat').textContent = fmt(ficaTotal + seTax);
+    document.getElementById('taxableIncomeStat').textContent = fmt(taxableIncome);
+    document.getElementById('marginalStat').textContent = fmtPct(marginalBracket.rate);
+  }
+
+  function renderBrackets(breakdown, taxableIncome) {
+    const stack = document.getElementById('bracketStack');
+    const legend = document.getElementById('bracketLegend');
+    const tbody = document.getElementById('bracketTableBody');
+    const totalTax = breakdown.reduce((s, b) => s + b.tax, 0);
+
+    stack.innerHTML = '';
+    legend.innerHTML = '';
+    tbody.innerHTML = '';
+
+    breakdown.forEach((b, i) => {
+      const color = BRACKET_COLORS[i];
+      const pct = taxableIncome > 0 ? (b.amount / taxableIncome) * 100 : 0;
+
+      // Stack bar segment
+      const seg = document.createElement('div');
+      seg.className = 'bracket-segment';
+      seg.style.width = pct + '%';
+      seg.style.background = color;
+      seg.style.opacity = b.amount > 0 ? '1' : '0.15';
+      seg.title = `${fmtPct(b.rate)}: ${fmt(b.amount)} taxed`;
+      stack.appendChild(seg);
+
+      // Legend
+      if (b.amount > 0) {
+        const li = document.createElement('div');
+        li.className = 'legend-item';
+        li.innerHTML = `<div class="legend-dot" style="background:${color}"></div>${fmtPct(b.rate)}`;
+        legend.appendChild(li);
+      }
+
+      // Table row
+      const tr = document.createElement('tr');
+      tr.style.opacity = b.amount > 0 ? '1' : '0.35';
+      const barWidth = totalTax > 0 ? Math.max(2, (b.tax / totalTax) * 100) : 0;
+      tr.innerHTML = `
+        <td>
+          <span class="bracket-dot" style="background:${color}"></span>
+          <span class="rate-badge">${fmtPct(b.rate)}</span>
+        </td>
+        <td style="font-variant-numeric: tabular-nums">${fmt(b.amount)}</td>
+        <td style="color:${color}; font-weight:600; font-variant-numeric: tabular-nums">${fmt(b.tax)}</td>
+        <td class="bar-cell">
+          <div class="mini-bar" style="width:${barWidth}%; background:${color}"></div>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('footTaxableAmt').textContent = fmt(taxableIncome);
+    document.getElementById('footTaxOwed').textContent = fmt(totalTax);
+  }
+
+  function renderFICA({ w2, ssWages, ssTax, medicareTax, addMedicare, ficaTotal }) {
+    const el = document.getElementById('ficaBreakdown');
+    if (w2 <= 0) {
+      el.innerHTML = `<p style="color:var(--muted); font-size:13px;">No W-2 wages entered — FICA taxes not applicable. (FICA is withheld from W-2 employment income only.)</p>`;
+      return;
+    }
+    el.innerHTML = `
+      <div class="fica-row">
+        <span class="fica-label">Social Security Tax (6.2% on wages up to $${SS_WAGE_BASE.toLocaleString()})</span>
+        <span class="fica-value" style="color:var(--accent)">${fmt(ssTax)}</span>
+      </div>
+      <div class="fica-row">
+        <span class="fica-label">Medicare Tax (1.45% — no wage cap)</span>
+        <span class="fica-value" style="color:var(--accent)">${fmt(medicareTax)}</span>
+      </div>
+      ${addMedicare > 0 ? `
+      <div class="fica-row">
+        <span class="fica-label">Additional Medicare Surtax (0.9% over income threshold)</span>
+        <span class="fica-value" style="color:var(--danger)">${fmt(addMedicare)}</span>
+      </div>` : ''}
+      <div class="fica-row" style="border-top: 1px solid var(--border); margin-top:4px; padding-top:14px;">
+        <span class="fica-label" style="color:var(--text); font-weight:600">Total Employee FICA</span>
+        <span class="fica-value" style="color:var(--accent2); font-size:16px">${fmt(ficaTotal)}</span>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:10px;">📌 Your employer pays a matching 6.2% SS + 1.45% Medicare (not reflected above). Self-employed individuals pay both halves via SE Tax.</p>
+    `;
+  }
+
+  function renderSETax({ se, netSEIncome, seTax, seDeduction }) {
+    const el = document.getElementById('seTaxBreakdown');
+    el.innerHTML = `
+      <div class="fica-row">
+        <span class="fica-label">Gross Self-Employment Income</span>
+        <span class="fica-value">${fmt(se)}</span>
+      </div>
+      <div class="fica-row">
+        <span class="fica-label">Net SE Income (× 0.9235 — IRS adjustment)</span>
+        <span class="fica-value">${fmt(netSEIncome)}</span>
+      </div>
+      <div class="fica-row">
+        <span class="fica-label">SE Tax Rate (12.4% SS + 2.9% Medicare = 15.3%)</span>
+        <span class="fica-value" style="color:var(--gold)">${fmt(seTax)}</span>
+      </div>
+      <div class="fica-row">
+        <span class="fica-label">SE Tax Deduction (50% deductible from AGI)</span>
+        <span class="fica-value" style="color:var(--accent2)">- ${fmt(seDeduction)}</span>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:10px;">📌 The 50% SE deduction is already reflected in your Taxable Income calculation above. File Schedule SE with your Form 1040.</p>
+    `;
+  }
+
+  function renderAGI({ grossIncome, w2, se, other, k401, ira, hsa, sl, seDeduction, adjustments, agi, deduction, taxableIncome, currentDeduction, stdDed, totalCredits }) {
+    const el = document.getElementById('agiWalkthrough');
+    const row = (label, val, color, prefix = '') => `
+      <div class="fica-row">
+        <span class="fica-label">${label}</span>
+        <span class="fica-value" style="${color ? 'color:' + color : ''}">${prefix}${fmt(val)}</span>
+      </div>`;
+
+    let html = '';
+    if (w2 > 0) html += row('W-2 Wages / Salary', w2, '');
+    if (se > 0) html += row('Self-Employment Income', se, '');
+    if (other > 0) html += row('Other Income', other, '');
+    html += row('Gross Income', grossIncome, 'var(--text)');
+    html += `<div style="height:1px; background:var(--border); margin: 4px 0;"></div>`;
+    if (k401 > 0) html += row('— 401(k) / 403(b) Contributions', k401, 'var(--accent2)', '–&nbsp;');
+    if (ira > 0) html += row('— Traditional IRA Contributions', ira, 'var(--accent2)', '–&nbsp;');
+    if (hsa > 0) html += row('— HSA Contributions', hsa, 'var(--accent2)', '–&nbsp;');
+    if (sl > 0) html += row('— Student Loan Interest Deduction', sl, 'var(--accent2)', '–&nbsp;');
+    if (seDeduction > 0) html += row('— 50% Self-Employment Tax Deduction', seDeduction, 'var(--accent2)', '–&nbsp;');
+    html += row('Adjusted Gross Income (AGI)', agi, 'var(--gold)');
+    html += `<div style="height:1px; background:var(--border); margin: 4px 0;"></div>`;
+    const dedLabel = currentDeduction === 'standard' ? `Standard Deduction (${fmt(stdDed)})` : 'Itemized Deduction';
+    html += row(`— ${dedLabel}`, deduction, 'var(--accent2)', '–&nbsp;');
+    html += row('Taxable Income', taxableIncome, 'var(--accent)');
+    if (totalCredits > 0) {
+      html += `<div style="height:1px; background:var(--border); margin: 4px 0;"></div>`;
+      html += row('Tax Credits Applied (after tax calculation)', totalCredits, 'var(--accent2)', '–&nbsp;');
+    }
+    el.innerHTML = html;
+  }
+</script>
+</body>
+</html>
