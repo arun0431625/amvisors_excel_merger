@@ -55,13 +55,37 @@
             border-color: var(--accent-color);
             color: var(--accent-color);
         }
-        
+
+        .page-header {
+            padding-top: calc(var(--nav-height) + 34px);
+            padding-bottom: 52px;
+        }
+
         .service-tab-content {
             display: none;
             animation: slideUpFade 0.5s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-tab-content::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 8% 20%, rgba(212, 175, 55, 0.08), transparent 24%),
+                radial-gradient(circle at 92% 0%, rgba(11, 19, 43, 0.05), transparent 30%),
+                linear-gradient(90deg, rgba(11, 19, 43, 0.035) 1px, transparent 1px),
+                linear-gradient(rgba(11, 19, 43, 0.028) 1px, transparent 1px);
+            background-size: auto, auto, 72px 72px, 72px 72px;
         }
         .service-tab-content.active {
             display: block;
+        }
+        .service-tab-content .container {
+            position: relative;
+            z-index: 1;
         }
         
         @keyframes slideUpFade {
@@ -71,23 +95,36 @@
 
         .services-grid-new {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
             margin-top: 20px;
+        }
+        @media (max-width: 1080px) {
+            .services-grid-new {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 700px) {
+            .services-grid-new {
+                grid-template-columns: 1fr;
+            }
         }
 
         .service-card-new {
             background: #fff;
             border: 1px solid rgba(11, 19, 43, 0.06);
             border-radius: 20px;
-            padding: 32px;
+            padding: 24px;
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             display: flex;
             flex-direction: column;
             position: relative;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(11, 19, 43, 0.045);
+            min-height: 280px;
         }
         .service-card-new:hover {
-            transform: translateY(-10px);
+            transform: translateY(-6px);
             box-shadow: 0 20px 40px rgba(11, 19, 43, 0.08);
             border-color: var(--accent-color);
         }
@@ -106,39 +143,43 @@
             width: fit-content;
         }
 
-        .service-card-new h3 {
-            font-size: 22px;
-            margin-bottom: 16px;
+        .service-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .service-mini-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid rgba(11, 19, 43, 0.12);
+            background: rgba(11, 19, 43, 0.03);
             color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .service-card-new h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #0a152f;
         }
 
         .service-card-new .desc {
-            font-size: 14.5px;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 24px;
-        }
-
-        .info-list {
-            margin-bottom: 28px;
-            flex-grow: 1;
-        }
-        .info-item {
-            margin-bottom: 12px;
-            font-size: 14px;
-        }
-        .info-item strong {
-            color: var(--primary-color);
-            display: block;
-            margin-bottom: 2px;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            opacity: 0.7;
-        }
-        .info-item p {
-            margin: 0;
-            color: var(--text-main);
+            font-size: 15px;
+            color: rgba(20, 32, 56, 0.8);
+            line-height: 1.55;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .card-action {
@@ -150,14 +191,204 @@
             align-items: center;
             gap: 8px;
             transition: gap 0.2s;
+            border: 0;
+            background: transparent;
+            font-family: var(--font-body);
+            cursor: pointer;
+            padding: 0;
         }
         .service-card-new:hover .card-action {
             gap: 12px;
         }
 
+        .service-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 23, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 1200;
+        }
+        .service-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: min(980px, 96vw);
+            background: #fff;
+            box-shadow: 20px 0 40px rgba(11, 19, 43, 0.18);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1210;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-drawer.open {
+            transform: translateX(0);
+        }
+        .service-drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .service-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 24px;
+            border-bottom: 1px solid rgba(11, 19, 43, 0.08);
+        }
+        .service-drawer-title {
+            font-size: 28px;
+            margin: 0;
+            padding-right: 12px;
+        }
+        .drawer-close-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(11, 19, 43, 0.15);
+            background: #fff;
+            color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .service-drawer-body {
+            padding: 0;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            min-height: 0;
+            height: 100%;
+        }
+        .drawer-service-nav {
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            background: #0b132b;
+            padding: 18px 14px;
+            overflow-y: auto;
+        }
+        .drawer-service-nav h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: rgba(255, 255, 255, 0.72);
+            margin: 0 0 10px;
+        }
+        .drawer-service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .drawer-service-item {
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #f3f6ff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: left;
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: 0.1px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .drawer-service-item.active {
+            border-color: var(--accent-color);
+            background: rgba(212, 175, 55, 0.18);
+            color: #fff8e3;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+        .drawer-service-item:hover {
+            border-color: rgba(212, 175, 55, 0.7);
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(2px);
+        }
+        .drawer-main {
+            --drawer-bg: none;
+            padding: 24px;
+            overflow-y: auto;
+            position: relative;
+            isolation: isolate;
+        }
+        .drawer-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.56) 42%, rgba(255,255,255,0.9) 75%),
+                var(--drawer-bg);
+            background-repeat: no-repeat;
+            background-size: 62% 62%, 62% 62%;
+            background-position: top right;
+            mask-image:
+                linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 56%),
+                linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 56%);
+            -webkit-mask-image:
+                linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 56%),
+                linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 56%);
+            mask-composite: intersect;
+            -webkit-mask-composite: source-in;
+        }
+        .drawer-detail-block {
+            margin-bottom: 22px;
+        }
+        .drawer-detail-block h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            opacity: 0.75;
+        }
+        .drawer-detail-block p {
+            margin: 0;
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+        .drawer-detail-block ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+        .drawer-detail-block li {
+            margin-bottom: 6px;
+        }
+        .drawer-extra {
+            margin-bottom: 22px;
+        }
+        .drawer-extra a {
+            color: var(--accent-hover);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        @media (max-width: 860px) {
+            .service-drawer {
+                width: 100vw;
+            }
+            .service-drawer-body {
+                grid-template-columns: 1fr;
+            }
+            .drawer-service-nav {
+                border-right: 0;
+                border-bottom: 1px solid rgba(11, 19, 43, 0.08);
+            }
+        }
+
         /* Pricing Section */
         .pricing-section {
-            background: var(--bg-light);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.08), transparent 25%),
+                radial-gradient(circle at 88% 22%, rgba(11, 19, 43, 0.05), transparent 28%),
+                var(--bg-light);
             border-top: 1px solid rgba(11, 19, 43, 0.05);
         }
         .pricing-grid {
@@ -256,10 +487,10 @@
     </nav>
 
     <!-- Page Header -->
-    <header class="page-header" style="text-align: center; padding: 100px 20px 40px;">
+    <header class="page-header" style="text-align: center;">
         <span class="card-badge" style="margin: 0 auto 16px; display: block;">What we do</span>
-        <h1 style="font-size: clamp(36px, 5vw, 56px); margin-bottom: 20px;">Services built for modern, <br><span class="text-gradient">global businesses.</span></h1>
-        <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted); font-size: 18px;">Not a generic CA shop. Not a US CPA firm that's heard of India. <br>We're the bridge — and these are the services that sit on it.</p>
+        <h1>Services built for modern, <br><span class="text-gradient">global businesses.</span></h1>
+        <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted);">Not a generic CA shop. Not a US CPA firm that's heard of India. <br>We're the bridge — and these are the services that sit on it.</p>
     </header>
 
     <!-- Tabs Container -->
@@ -277,322 +508,182 @@
             AI & Automation
         </button>
     </div>
-
     <!-- Indian Services Tab -->
     <section id="india-services" class="service-tab-content active" style="padding-bottom: 100px;">
         <div class="container">
             <div class="services-grid-new">
-                <!-- Service 1 -->
                 <div class="service-card-new">
                     <span class="card-badge">Indian Taxation</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-receipt"></i></span></div>
                     <h3>Indian Income Tax & ITR Filing</h3>
                     <p class="desc">Expert handling of complex tax returns with optimized tax planning for residents and non-residents.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>ITR-1 to ITR-6 filing, advance tax calculation, Form 26AS reconciliation, and scrutiny handling.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Individuals, startups, and NRIs with Indian income sources.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">File My ITR <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="india-income-tax" data-category="india" data-title="Indian Income Tax & ITR Filing" data-what="ITR-1 to ITR-6 filing, advance tax calculation, Form 26AS reconciliation, and scrutiny handling." data-who="Individuals, startups, and NRIs with Indian income sources." data-cta-label="File My ITR" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Service 2 -->
                 <div class="service-card-new">
                     <span class="card-badge">Indian Taxation</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-calculator"></i></span></div>
                     <h3>GST Registration & Compliance</h3>
                     <p class="desc">Monthly and quarterly GSTR-1 & 3B filings with full ITC reconciliation and annual returns.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>GST registration, monthly filings, GSTR-9 annual return, and departmental reply handling.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Businesses with turnover above ₹20L, e-commerce sellers, and exporters.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Get GST Help <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="india-gst" data-category="india" data-title="GST Registration & Compliance" data-what="GST registration, monthly filings, GSTR-9 annual return, and departmental reply handling." data-who="Businesses with turnover above ₹20L, e-commerce sellers, and exporters." data-cta-label="Get GST Help" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Service 3 -->
                 <div class="service-card-new">
                     <span class="card-badge">Compliance</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-buildings"></i></span></div>
                     <h3>Company Registration & MCA Filing</h3>
                     <p class="desc">End-to-end support for incorporating and managing your corporate entity in India.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>Pvt Ltd/LLP registration, annual ROC filings (AOC-4, MGT-7), and FEMA/RBI compliances.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Founders registering in India and companies raising foreign capital.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Register My Company <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="india-mca" data-category="india" data-title="Company Registration & MCA Filing" data-what="Pvt Ltd/LLP registration, annual ROC filings (AOC-4, MGT-7), and FEMA/RBI compliances." data-who="Founders registering in India and companies raising foreign capital." data-cta-label="Register My Company" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Service 4 -->
                 <div class="service-card-new">
                     <span class="card-badge">Audit</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-magnifying-glass"></i></span></div>
                     <h3>Audit, Due Diligence & Assurance</h3>
                     <p class="desc">Thorough financial reviews to build stakeholder trust and meet statutory requirements.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>Statutory audits, tax audits, and financial due diligence reports for investors.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Companies above audit thresholds and startups preparing for fundraising.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Request an Audit Quote <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="india-audit" data-category="india" data-title="Audit, Due Diligence & Assurance" data-what="Statutory audits, tax audits, and financial due diligence reports for investors." data-who="Companies above audit thresholds and startups preparing for fundraising." data-cta-label="Request an Audit Quote" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <div class="service-card-new">
+                    <span class="card-badge">Accounting</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-books"></i></span></div>
+                    <h3>Bookkeeping & Cloud Accounting</h3>
+                    <p class="desc">Monthly bookkeeping on QuickBooks, Xero & Zoho Books — clean, investor-ready books.</p>
+                    <button class="card-action open-service-drawer" data-service-id="india-bookkeeping" data-category="india" data-title="Bookkeeping & Cloud Accounting" data-what="Monthly bookkeeping, bank reconciliation, payroll processing, and MIS reporting." data-who="Startups, SMEs, and freelancers who need clean, investor-ready books." data-cta-label="Clean Up My Books" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- US & Global Services Tab -->
     <section id="us-services" class="service-tab-content" style="padding-bottom: 100px;">
         <div class="container">
             <div class="services-grid-new">
-                <!-- Service 1 -->
                 <div class="service-card-new">
                     <span class="card-badge">US Taxation</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-bank"></i></span></div>
                     <h3>US Federal & State Tax Returns</h3>
                     <p class="desc">Comprehensive US tax filing for visa holders and Indian founders with US entities.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>Form 1040/1040-NR filing, Schedule C/E, state returns across all 50 states, and ITIN applications.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>H1B/L1/F1 holders, US expats, and Indian founders with US LLCs/C-Corps.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">File My US Return <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="us-tax-returns" data-category="us" data-title="US Federal & State Tax Returns" data-what="Form 1040/1040-NR filing, Schedule C/E, state returns across all 50 states, and ITIN applications." data-who="H1B/L1/F1 holders, US expats, and Indian founders with US LLCs/C-Corps." data-cta-label="File My US Return" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Service 2 -->
                 <div class="service-card-new">
                     <span class="card-badge">Cross-Border</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-globe-hemisphere-west"></i></span></div>
                     <h3>FBAR, FATCA & NRI Compliance</h3>
                     <p class="desc">Ensure your global assets are correctly reported to both IRS and Income Tax Department.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>FinCEN 114 (FBAR) filing, Form 8938, NRE/NRO reporting, and DTAA treaty benefits.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Indian professionals in the US with Indian assets (Bank accounts, FDs, Mutual Funds).</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Check My FBAR Exposure <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="us-fbar-fatca" data-category="us" data-title="FBAR, FATCA & NRI Compliance" data-what="FinCEN 114 (FBAR) filing, Form 8938, NRE/NRO reporting, and DTAA treaty benefits." data-who="Indian professionals in the US with Indian assets (Bank accounts, FDs, Mutual Funds)." data-cta-label="Check My FBAR Exposure" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Service 3 -->
                 <div class="service-card-new">
                     <span class="card-badge">Accounting</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-books"></i></span></div>
                     <h3>Bookkeeping & Cloud Accounting</h3>
                     <p class="desc">Professional bookkeeping on modern stacks like QuickBooks, Xero, and Zoho Books.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>Monthly bookkeeping, bank reconciliation, payroll processing, and MIS reporting.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Startups, SMEs, and freelancers who need clean, investor-ready books.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Get My Books Cleaned Up <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="us-bookkeeping" data-category="us" data-title="Bookkeeping & Cloud Accounting" data-what="Monthly bookkeeping, bank reconciliation, payroll processing, and MIS reporting." data-who="Startups, SMEs, and freelancers who need clean, investor-ready books." data-cta-label="Get My Books Cleaned Up" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Service 4 -->
                 <div class="service-card-new">
                     <span class="card-badge">Advisory</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-chart-line-up"></i></span></div>
                     <h3>Virtual CFO for Startups</h3>
                     <p class="desc">CFO-level strategic thinking at 1/10th the cost for growing businesses.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>Cash flow forecasting, investor-ready P&L, MIS dashboards, and financial model building.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Early-stage startups needing strategic financial guidance for growth.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Explore vCFO Plans <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="us-vcfo" data-category="us" data-title="Virtual CFO for Startups" data-what="Cash flow forecasting, investor-ready P&L, MIS dashboards, and financial model building." data-who="Early-stage startups needing strategic financial guidance for growth." data-cta-label="Explore vCFO Plans" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Valuation Services Tab -->
     <section id="valuation-services" class="service-tab-content" style="padding-bottom: 100px;">
         <div class="container">
             <div class="services-grid-new">
-                <!-- Valuation 1 -->
                 <div class="service-card-new">
                     <span class="card-badge">Valuation</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-chart-bar"></i></span></div>
                     <h3>Business & Equity Valuation</h3>
                     <p class="desc">Comprehensive enterprise and equity valuations using globally accepted methodologies for fundraising, transactions, and regulatory compliance.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>Methodologies</strong>
-                            <p>Discounted Cash Flow (DCF), Comparable Company Analysis (CCA), Precedent Transactions, and Net Asset Value (NAV) approaches.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Startups raising funding rounds, companies undergoing restructuring, and promoters requiring fair value assessments.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Get a Valuation Quote <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="valuation-business" data-category="valuation" data-title="Business & Equity Valuation" data-what="Discounted Cash Flow (DCF), Comparable Company Analysis (CCA), Precedent Transactions, and Net Asset Value (NAV) approaches." data-who="Startups raising funding rounds, companies undergoing restructuring, and promoters requiring fair value assessments." data-cta-label="Get a Valuation Quote" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Valuation 2 -->
                 <div class="service-card-new">
                     <span class="card-badge">M&A Advisory</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-handshake"></i></span></div>
                     <h3>Valuation for Mergers & Acquisitions</h3>
                     <p class="desc">Pre-deal and post-deal valuation advisory to support informed decision-making during mergers, acquisitions, and corporate restructuring.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>Swap ratio determination, fairness opinions, purchase price allocation (PPA), and synergy analysis for M&A transactions.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Companies involved in mergers, acqui-hires, demergers, and slump sales requiring independent valuation opinions.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Discuss Your Transaction <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="valuation-ma" data-category="valuation" data-title="Valuation for Mergers & Acquisitions" data-what="Swap ratio determination, fairness opinions, purchase price allocation (PPA), and synergy analysis for M&A transactions." data-who="Companies involved in mergers, acqui-hires, demergers, and slump sales requiring independent valuation opinions." data-cta-label="Discuss Your Transaction" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Valuation 3 -->
                 <div class="service-card-new">
                     <span class="card-badge">Regulatory</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-shield-check"></i></span></div>
                     <h3>Valuation under FEMA & SEBI</h3>
                     <p class="desc">Valuations compliant with RBI pricing guidelines and SEBI regulations for cross-border share transfers and listed entity transactions.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>FEMA-compliant valuations for share issuance/transfer to non-residents, Rule 11UA reports, SEBI takeover code valuations, and delisting pricing.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Companies with foreign investors, NRI shareholding transfers, and listed companies requiring regulatory valuation reports.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Get FEMA Valuation <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="valuation-fema" data-category="valuation" data-title="Valuation under FEMA & SEBI" data-what="FEMA-compliant valuations for share issuance/transfer to non-residents, Rule 11UA reports, SEBI takeover code valuations, and delisting pricing." data-who="Companies with foreign investors, NRI shareholding transfers, and listed companies requiring regulatory valuation reports." data-cta-label="Get FEMA Valuation" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- Valuation 4 -->
                 <div class="service-card-new">
                     <span class="card-badge">ESOP</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-users-three"></i></span></div>
                     <h3>ESOP & Sweat Equity Valuation</h3>
                     <p class="desc">Independent fair market value assessments for employee stock option plans and sweat equity issuances under Companies Act and Ind AS 102.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we do</strong>
-                            <p>ESOP grant-date valuations, exercise price determination, sweat equity pricing, and Black-Scholes / Binomial option pricing models.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Startups issuing ESOPs, companies granting sweat equity to founders/employees, and firms needing Ind AS 102 compliance.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Value My ESOP Plan <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="valuation-esop" data-category="valuation" data-title="ESOP & Sweat Equity Valuation" data-what="ESOP grant-date valuations, exercise price determination, sweat equity pricing, and Black-Scholes / Binomial option pricing models." data-who="Startups issuing ESOPs, companies granting sweat equity to founders/employees, and firms needing Ind AS 102 compliance." data-cta-label="Value My ESOP Plan" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- AI & Automation Services Tab -->
     <section id="ai-services" class="service-tab-content" style="padding-bottom: 100px;">
         <div class="container">
             <div class="services-grid-new">
-                <!-- AI 1 -->
                 <div class="service-card-new">
                     <span class="card-badge">Dashboards</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-chart-pie-slice"></i></span></div>
                     <h3>Custom Excel & BI Dashboards</h3>
-                    <p class="desc">Professionally designed, data-driven dashboards built in Excel or Google Sheets — tailored to your business KPIs and reporting needs.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we build</strong>
-                            <p>Sales trackers, collection dashboards, MIS reports, expense analyzers, and inventory management sheets with live charts and pivot tables.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>SMEs, startups, and CA firms looking for plug-and-play reporting tools without investing in expensive BI software.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Get a Custom Dashboard <i class="ph ph-arrow-right"></i></a>
+                    <p class="desc">Professionally designed, data-driven dashboards built in Excel or Google Sheets tailored to your business KPIs and reporting needs.</p>
+                    <button class="card-action open-service-drawer" data-service-id="ai-dashboards" data-category="ai" data-title="Custom Excel & BI Dashboards" data-what="Sales trackers, collection dashboards, MIS reports, expense analyzers, and inventory management sheets with live charts and pivot tables." data-who="SMEs, startups, and CA firms looking for plug-and-play reporting tools without investing in expensive BI software." data-cta-label="Get a Custom Dashboard" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- AI 2 -->
                 <div class="service-card-new">
                     <span class="card-badge">Analytics</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-chart-line-up"></i></span></div>
                     <h3>Automated Reporting & Analytics</h3>
                     <p class="desc">Set-and-forget reporting systems that auto-generate P&L summaries, cash flow statements, and aging analysis at the click of a button.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we build</strong>
-                            <p>Auto-updating financial MIS, monthly variance reports, debtor/creditor aging dashboards, and budget-vs-actual trackers.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>CFOs, controllers, and business owners who spend hours every month manually preparing management reports.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Automate My Reports <i class="ph ph-arrow-right"></i></a>
+                    <button class="card-action open-service-drawer" data-service-id="ai-analytics" data-category="ai" data-title="Automated Reporting & Analytics" data-what="Auto-updating financial MIS, monthly variance reports, debtor/creditor aging dashboards, and budget-vs-actual trackers." data-who="CFOs, controllers, and business owners who spend hours every month manually preparing management reports." data-cta-label="Automate My Reports" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- AI 3 -->
                 <div class="service-card-new">
                     <span class="card-badge">AI</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-robot"></i></span></div>
                     <h3>AI-Powered Data Processing</h3>
-                    <p class="desc">Leverage AI to extract, classify, and reconcile financial data from invoices, bank statements, and scanned documents — in seconds.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we build</strong>
-                            <p>Invoice data extraction bots, bank statement parsers, GST reconciliation engines, and smart categorization workflows.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>Accounting teams drowning in manual data entry, firms processing high volumes of invoices, and businesses needing real-time reconciliation.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Explore AI Solutions <i class="ph ph-arrow-right"></i></a>
+                    <p class="desc">Leverage AI to extract, classify, and reconcile financial data from invoices, bank statements, and scanned documents in seconds.</p>
+                    <button class="card-action open-service-drawer" data-service-id="ai-processing" data-category="ai" data-title="AI-Powered Data Processing" data-what="Invoice data extraction bots, bank statement parsers, GST reconciliation engines, and smart categorization workflows." data-who="Accounting teams drowning in manual data entry, firms processing high volumes of invoices, and businesses needing real-time reconciliation." data-cta-label="Explore AI Solutions" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
-
-                <!-- AI 4 -->
                 <div class="service-card-new">
                     <span class="card-badge">Automation</span>
+                    <div class="service-card-head"><span class="service-mini-icon"><i class="ph ph-gear-six"></i></span></div>
                     <h3>Business Process Automation</h3>
-                    <p class="desc">End-to-end workflow automation — from auto-email reminders and client portals to payment follow-up systems and compliance trackers.</p>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <strong>What we build</strong>
-                            <p>Client onboarding flows, automated compliance calendars, payment reminder systems, and document collection portals.</p>
-                        </div>
-                        <div class="info-item">
-                            <strong>Who it's for</strong>
-                            <p>CA firms, small businesses, and finance teams looking to eliminate repetitive manual tasks and reduce human error.</p>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="card-action">Automate My Workflow <i class="ph ph-arrow-right"></i></a>
+                    <p class="desc">End-to-end workflow automation from auto-email reminders and client portals to payment follow-up systems and compliance trackers.</p>
+                    <button class="card-action open-service-drawer" data-service-id="ai-automation" data-category="ai" data-title="Business Process Automation" data-what="Client onboarding flows, automated compliance calendars, payment reminder systems, and document collection portals." data-who="CA firms, small businesses, and finance teams looking to eliminate repetitive manual tasks and reduce human error." data-cta-label="Automate My Workflow" data-cta-href="index.html#contact">Know More <i class="ph ph-arrow-right"></i></button>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="service-drawer-overlay" id="service-drawer-overlay"></div>
+    <aside class="service-drawer" id="service-drawer" aria-hidden="true">
+        <div class="service-drawer-header">
+            <h3 class="service-drawer-title" id="drawer-title">Service</h3>
+            <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Close service details"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="service-drawer-body">
+            <div class="drawer-service-nav">
+                <h4 id="drawer-category-heading">Category</h4>
+                <div class="drawer-service-list" id="drawer-service-list"></div>
+            </div>
+            <div class="drawer-main" id="drawer-main">
+                <div class="drawer-detail-block">
+                    <h4>What We Do</h4>
+                    <div id="drawer-what">-</div>
+                </div>
+                <div class="drawer-detail-block">
+                    <h4>Who It's For</h4>
+                    <div id="drawer-who">-</div>
+                </div>
+                <div class="drawer-detail-block drawer-extra">
+                    <h4>Practical Notes</h4>
+                    <div id="drawer-extra">-</div>
+                </div>
+                <a href="index.html#contact" class="btn-primary" id="drawer-cta">Get Started</a>
+            </div>
+        </div>
+    </aside>
 
     <!-- Pricing Section -->
     <section class="pricing-section section-padding">
@@ -680,11 +771,8 @@
 
     <script>
         function switchTab(region, btn) {
-            // Update buttons
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            // Update content
             document.querySelectorAll('.service-tab-content').forEach(c => c.classList.remove('active'));
             var tabMap = {
                 'india': 'india-services',
@@ -697,7 +785,213 @@
                 document.getElementById(targetId).classList.add('active');
             }
         }
+
+        (function initServiceDrawer() {
+            var drawer = document.getElementById('service-drawer');
+            var overlay = document.getElementById('service-drawer-overlay');
+            var closeBtn = document.getElementById('drawer-close-btn');
+            var titleEl = document.getElementById('drawer-title');
+            var whatEl = document.getElementById('drawer-what');
+            var whoEl = document.getElementById('drawer-who');
+            var extraEl = document.getElementById('drawer-extra');
+            var ctaEl = document.getElementById('drawer-cta');
+            var drawerMainEl = document.getElementById('drawer-main');
+            var categoryHeadingEl = document.getElementById('drawer-category-heading');
+            var listEl = document.getElementById('drawer-service-list');
+            var categoryLabels = {
+                india: 'Indian Services',
+                us: 'US & Global Services',
+                valuation: 'Valuation',
+                ai: 'AI & Automation'
+            };
+
+            var serviceImages = {
+                'india-income-tax': "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80",
+                'india-gst': "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
+                'india-mca': "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+                'india-audit': "https://images.unsplash.com/photo-1425421669292-0c3da3b8f529?auto=format&fit=crop&w=1200&q=80",
+                'india-bookkeeping': "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=80",
+                'us-tax-returns': "https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80",
+                'us-fbar-fatca': "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80",
+                'us-bookkeeping': "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=80",
+                'us-vcfo': "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",
+                'valuation-business': "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+                'valuation-ma': "https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1200&q=80",
+                'valuation-fema': "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
+                'valuation-esop': "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80",
+                'ai-dashboards': "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80",
+                'ai-analytics': "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80",
+                'ai-processing': "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+                'ai-automation': "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80"
+            };
+
+            var details = {
+                'india-income-tax': {
+                    what: ['ITR form mapping: ITR-1 (salary/one house property), ITR-2 (capital gains/multiple houses), ITR-3 (business/profession), ITR-4 (presumptive).', 'Regime support: old vs new regime comparison with deductions (80C, 80D, HRA, home-loan interest) impact.', 'Reconciliation: AIS/TIS, Form 26AS, employer Form 16, and brokerage/bank income mismatch cleanup.'],
+                    who: ['Salaried taxpayers with bonus, RSU or multiple income heads.', 'Professionals/freelancers moving between presumptive and normal taxation.', 'NRIs with India-source rent/capital gains who need correct residential status treatment.'],
+                    extra: "Before filing, estimate tax outgo here: <a href='tax-calculator.html'>India Tax Calculator</a>. Final due date can vary by government notification each AY."
+                },
+                'india-gst': {
+                    what: ['Registration threshold guidance: generally ₹40L (goods) and ₹20L (services), with lower limits in select states/contexts.', 'Return cycle setup: GSTR-1, GSTR-3B, annual return (GSTR-9) and e-invoicing/e-way bill readiness where applicable.', 'Input tax credit control: vendor mismatch tracking, purchase register matching, and notice response pack preparation.'],
+                    who: ['New businesses evaluating whether immediate GST registration is practical.', 'Operational businesses filing monthly/quarterly returns with growing invoice volume.', 'Teams receiving GST notices for mismatch, late fee, or ITC issues.'],
+                    extra: 'Thresholds and return applicability can change by notification/category; we validate the latest position before filing.'
+                },
+                'india-mca': {
+                    what: ['Entity setup: name reservation, incorporation, PAN/TAN and compliance calendar onboarding.', 'Annual filings coverage: AOC-4 (financial statements), MGT-7/MGT-7A (annual return), ADT-1 and event-based ROC forms.', 'Governance hygiene: board/AGM documentation support and secretarial checkpoint tracking.'],
+                    who: ['Founders incorporating Pvt Ltd/LLP and needing clean first-year compliance.', 'Existing companies regularizing delayed ROC filings.', 'Investor-ready companies preparing compliance data room.'],
+                    extra: 'Exact filing forms depend on company class, paid-up capital, and turnover profile.'
+                },
+                'india-audit': {
+                    what: ['Audit applicability check and planning timeline for statutory/tax audit.', 'Working paper readiness: ledger scrutiny, schedules, confirmations, and disclosure support.', 'Deadline discipline: tax audit report workflow aligned with ITR due-date cycle for relevant assessees.'],
+                    who: ['Companies crossing statutory audit applicability.', 'Businesses with section-specific tax audit applicability.', 'Founders preparing for diligence/fundraise where audited numbers are expected.'],
+                    extra: 'Audit due dates are linked to assessment-year notifications; we align with current-year calendar before execution.'
+                },
+                'india-bookkeeping': {
+                    what: ['Monthly bookkeeping close with chart-of-accounts and narration discipline.', 'Bank/credit-card reconciliation, payroll posting, and vendor/customer ageing setup.', 'MIS output pack: P&L, balance sheet, cash-flow view, and KPI-ready schedules.'],
+                    who: ['Startups, SMEs and service firms needing investor-friendly books.', 'Founders shifting from ad-hoc entries to process-led accounting.', 'Teams preparing GST/ITR from clean monthly books.'],
+                    extra: "Use operational templates/tools here: <a href='tools.html'>Finance Tools</a>."
+                },
+                'us-tax-returns': {
+                    what: ['Return preparation for 1040 / 1040-NR with schedule-level treatment.', 'State return coordination and resident/non-resident state logic support.', 'Foreign reporting touchpoints aligned with treaty and cross-border disclosures.'],
+                    who: ['H1B/L1/F1 professionals and US tax residents with India linkage.', 'Founders running US entities while operating from India.', 'Taxpayers with multi-state or mixed-source income complexity.'],
+                    extra: "For rough projection first: <a href='us-tax-calculator.html'>US Tax Calculator</a>. Final filing deadlines may move through IRS relief notices."
+                },
+                'us-fbar-fatca': {
+                    what: ['FBAR (FinCEN 114) account-level reporting support and documentation checklisting.', 'FATCA form mapping (e.g., Form 8938 context) based on filing status/asset thresholds.', 'India-US consistency pass to reduce cross-reporting mismatch risk.'],
+                    who: ['US tax residents with Indian bank/investment accounts.', 'NRIs and founders with multi-country account footprints.', 'Late filers needing safer corrective strategy planning.'],
+                    extra: 'Thresholds depend on filing status and residence; we compute case-wise before reporting.'
+                },
+                'us-bookkeeping': {
+                    what: ['Monthly close on QuickBooks/Xero with accrual-basis discipline.', 'Chart cleanup, reconciliation pack, and controller-style review layer.', 'Board/investor reporting exports with clean trial-balance integrity.'],
+                    who: ['US-incorporated startups managed by distributed teams.', 'Teams facing year-end cleanup stress before tax filing.', 'Businesses needing predictable close cycle each month.'],
+                    extra: 'Good books reduce tax-prep turnaround and improve valuation conversations.'
+                },
+                'us-vcfo': {
+                    what: ['Runway and burn modeling with scenario-based cash planning.', 'Budget vs actual rhythm with monthly finance review packs.', 'Fundraise support: model narrative, assumptions, and metric defensibility.'],
+                    who: ['Early and growth-stage startups.', 'Founder-led teams without in-house CFO bandwidth.', 'Companies entering fundraising, expansion, or restructuring decisions.'],
+                    extra: 'We combine strategic planning with controllership rigor so numbers stay decision-grade.'
+                },
+                'valuation-business': {
+                    what: ['Valuation build using DCF, market multiples, and transaction benchmarking.', 'Assumption documentation (growth, margin, discount rate) with sensitivity tables.', 'Narrative-ready reports for investors, tax positions, or internal decisioning.'],
+                    who: ['Startups raising rounds.', 'Promoter-led businesses needing defendable fair value.', 'Finance teams preparing for strategic transactions.'],
+                    extra: 'Method selection depends on data maturity, stage, and transaction objective.'
+                },
+                'valuation-ma': {
+                    what: ['Deal-stage valuation framework for buy/sell-side decisions.', 'Swap ratio and fairness support with scenario impacts.', 'Synergy-adjusted comparative outputs for negotiation alignment.'],
+                    who: ['M&A participants, strategic buyers, and promoter groups.', 'Companies planning merger, demerger, or acquisition-led expansion.', 'Teams that need clean valuation rationale for board/investor communication.'],
+                    extra: 'Clarity in assumptions is critical to avoiding post-deal valuation disputes.'
+                },
+                'valuation-fema': {
+                    what: ['Cross-border share issue/transfer valuation context support under FEMA/RBI pricing rules.', 'Rule-driven documentation support for regulatory review preparedness.', 'Transaction trail alignment with legal/tax/advisory counterparts.'],
+                    who: ['Companies issuing shares to non-residents.', 'NRI share transfer cases.', 'Teams handling inbound/outbound capital structuring.'],
+                    extra: 'Regulatory scope can differ by transaction type and party profile; we map this upfront.'
+                },
+                'valuation-esop': {
+                    what: ['ESOP FMV support with grant/exercise context notes.', 'Scenario-led equity pool communication for leadership teams.', 'Support material for accounting, compliance and employee communication.'],
+                    who: ['Startups building or resizing ESOP plans.', 'Companies issuing sweat equity to key contributors.', 'Finance/HR leadership teams requiring structured equity logic.'],
+                    extra: 'Transparent ESOP communication improves acceptance and retention outcomes.'
+                },
+                'ai-dashboards': {
+                    what: ['KPI dashboard architecture for founder/CFO/ops views.', 'Integrated sheets and model logic for periodic reporting.', 'Executive-ready visual layer for weekly/monthly decision cycles.'],
+                    who: ['Businesses standardizing management reporting.', 'Teams replacing fragmented tracker files.', 'Founders needing one-glance business visibility.'],
+                    extra: "Explore existing utilities and workflows: <a href='tools.html'>Tools</a>."
+                },
+                'ai-analytics': {
+                    what: ['Automated MIS cadence with variance and trend narratives.', 'Ageing, profitability and cash analytics in drill-down structure.', 'Exception-led alerts for faster finance operations response.'],
+                    who: ['Controllers/CFO offices with recurring manual report burden.', 'Business heads needing action-focused finance insights.', 'Teams building predictable monthly review rhythm.'],
+                    extra: 'Automation design is mapped to review meetings, not just raw data extraction.'
+                },
+                'ai-processing': {
+                    what: ['OCR + rules pipelines for invoice/statement ingestion.', 'Auto-categorization with review flags for uncertain records.', 'Reconciliation helper outputs to speed close without losing checks.'],
+                    who: ['High-volume accounting back offices.', 'Teams suffering data-entry bottlenecks.', 'Businesses targeting faster close with audit-friendly control points.'],
+                    extra: 'Final financial sign-off remains human-controlled with traceable overrides.'
+                },
+                'ai-automation': {
+                    what: ['Workflow automation for reminders, follow-ups, and compliance tasks.', 'Client onboarding and document-collection sequence design.', 'Repeatable SOP flow mapping for finance operations teams.'],
+                    who: ['CA firms and finance shared-service teams.', 'Growing companies with repetitive manual operations.', 'Ops managers who want accountability + speed at once.'],
+                    extra: 'We automate repetitive movement while retaining escalation and approval checkpoints.'
+                }
+            };
+
+            var buttons = Array.from(document.querySelectorAll('.open-service-drawer'));
+            var byCategory = buttons.reduce(function(acc, btn) {
+                var cat = btn.getAttribute('data-category') || 'india';
+                if (!acc[cat]) acc[cat] = [];
+                acc[cat].push(btn);
+                return acc;
+            }, {});
+
+            function renderBullets(items) {
+                if (!items || !items.length) return '-';
+                return '<ul>' + items.map(function(item) { return '<li>' + item + '</li>'; }).join('') + '</ul>';
+            }
+
+            function loadService(button) {
+                var sid = button.getAttribute('data-service-id');
+                var info = details[sid] || {};
+                titleEl.textContent = button.getAttribute('data-title') || 'Service';
+                whatEl.innerHTML = renderBullets(info.what || [button.getAttribute('data-what') || '-']);
+                whoEl.innerHTML = renderBullets(info.who || [button.getAttribute('data-who') || '-']);
+                extraEl.innerHTML = info.extra || '-';
+                ctaEl.textContent = button.getAttribute('data-cta-label') || 'Get Started';
+                ctaEl.setAttribute('href', button.getAttribute('data-cta-href') || 'index.html#contact');
+                drawerMainEl.style.setProperty('--drawer-bg', "url('" + (serviceImages[sid] || '') + "')");
+                Array.from(listEl.querySelectorAll('.drawer-service-item')).forEach(function(item) {
+                    item.classList.toggle('active', item.getAttribute('data-service-id') === sid);
+                });
+            }
+
+            function renderCategoryList(category) {
+                categoryHeadingEl.textContent = categoryLabels[category] || 'Services';
+                listEl.innerHTML = '';
+                (byCategory[category] || []).forEach(function(btn) {
+                    var navBtn = document.createElement('button');
+                    navBtn.className = 'drawer-service-item';
+                    navBtn.type = 'button';
+                    navBtn.textContent = btn.getAttribute('data-title');
+                    navBtn.setAttribute('data-service-id', btn.getAttribute('data-service-id'));
+                    navBtn.addEventListener('click', function() {
+                        loadService(btn);
+                    });
+                    listEl.appendChild(navBtn);
+                });
+            }
+
+            function openDrawer(button) {
+                var category = button.getAttribute('data-category') || 'india';
+                renderCategoryList(category);
+                loadService(button);
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+                drawer.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDrawer() {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+                drawer.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.open-service-drawer').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    openDrawer(btn);
+                });
+            });
+
+            closeBtn.addEventListener('click', closeDrawer);
+            overlay.addEventListener('click', closeDrawer);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeDrawer();
+                }
+            });
+        })();
     </script>
     <script src="script.js"></script>
 </body>
 </html>
+
+
+

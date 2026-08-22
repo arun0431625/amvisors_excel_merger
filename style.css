@@ -93,6 +93,12 @@ img {
 
 .bg-light {
     background-color: var(--bg-light);
+    background-image:
+        radial-gradient(circle at 18px 18px, rgba(11, 19, 43, 0.035) 1.2px, transparent 1.4px),
+        linear-gradient(135deg, rgba(212, 175, 55, 0.045) 0 1px, transparent 1px),
+        radial-gradient(circle at 12% 12%, rgba(212, 175, 55, 0.08), transparent 28%),
+        radial-gradient(circle at 88% 4%, rgba(11, 19, 43, 0.055), transparent 26%);
+    background-size: 36px 36px, 120px 120px, auto, auto;
 }
 
 /* =========================================
@@ -1004,6 +1010,36 @@ footer {
     text-align: center;
     background-color: var(--primary-color);
     color: var(--text-light);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 12% 28%, rgba(212, 175, 55, 0.18), transparent 28%),
+        radial-gradient(circle at 86% 16%, rgba(255, 255, 255, 0.08), transparent 26%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px),
+        var(--primary-color);
+    background-size: auto, auto, 92px 92px, auto;
+}
+
+.page-header::after {
+    content: '';
+    position: absolute;
+    right: clamp(-90px, -6vw, -30px);
+    top: 24px;
+    width: clamp(260px, 38vw, 520px);
+    height: clamp(260px, 38vw, 520px);
+    z-index: -1;
+    opacity: 0.2;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg width='520' height='520' viewBox='0 0 520 520' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23D4AF37' stroke-width='1.4' opacity='.85'%3E%3Cpath d='M70 316c84-96 183-116 296-60 34 17 63 20 90 9'/%3E%3Cpath d='M84 212c74 16 128 5 164-32 58-60 127-75 207-43'/%3E%3Cpath d='M108 388h302M108 344h230M108 300h292M108 256h160M108 168h122'/%3E%3Ccircle cx='112' cy='388' r='7'/%3E%3Ccircle cx='338' cy='344' r='7'/%3E%3Ccircle cx='400' cy='300' r='7'/%3E%3Ccircle cx='268' cy='256' r='7'/%3E%3Ccircle cx='230' cy='168' r='7'/%3E%3C/g%3E%3Cg stroke='%23FFFFFF' stroke-width='1' opacity='.45'%3E%3Crect x='150' y='128' width='220' height='264' rx='18'/%3E%3Cpath d='M188 188h144M188 226h90M188 278h152M188 316h126'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .page-header h1 {
@@ -1479,21 +1515,34 @@ footer {
 }
 
 .slide-content h2 {
-    font-size: 56px;
+    font-size: clamp(30px, 4.6vw, 52px);
     line-height: 1.15;
     margin-bottom: 24px;
     color: var(--text-light);
     font-family: var(--font-heading);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    word-break: break-word;
 }
 
 .slide-content p {
-    font-size: 20px;
+    font-size: clamp(15px, 1.5vw, 19px);
     color: rgba(255,255,255,0.75);
     margin-bottom: 36px;
-    line-height: 1.6;
+    line-height: 1.55;
     max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
 }
 
 .slider-btn {

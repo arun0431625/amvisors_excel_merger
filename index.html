@@ -52,7 +52,7 @@
 
     <!-- Hero Slider Section -->
     <header id="home" class="hero-slider">
-        <div class="slider-container">
+        <div class="slider-container" id="dynamic-slider-container">
             <!-- Slide 1 -->
             <div class="slide active">
                 <div class="slide-content">
@@ -99,6 +99,79 @@
                 </div>
             </div>
         </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script>
+            async function loadDynamicBlogs() {
+                const SUPABASE_URL = "https://aqmlwxvjytonqprftnha.supabase.co";
+                const SUPABASE_KEY = "sb_publishable_GEMOLrbnionqgDfrsLlLWw_3zy1rKjr";
+                const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+                const { data: blogs, error } = await client
+                    .from('samvisors_blogs')
+                    .select('*')
+                    .eq('status', 'published')
+                    .order('published_at', { ascending: false })
+                    .limit(3);
+
+                if (error || !blogs || blogs.length === 0) {
+                    console.log("No dynamic blogs found, using default.");
+                    return;
+                }
+
+                const container = document.getElementById('dynamic-slider-container');
+                const indicatorContainer = document.querySelector('.slider-indicators');
+                
+                // Clear existing
+                container.innerHTML = '';
+                indicatorContainer.innerHTML = '';
+
+                function truncateWords(text, wordLimit) {
+                    const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
+                    if (!cleaned) return '';
+                    const words = cleaned.split(' ');
+                    if (words.length <= wordLimit) return cleaned;
+                    return words.slice(0, wordLimit).join(' ') + '...';
+                }
+
+                function escapeHtml(text) {
+                    return String(text || '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
+
+                blogs.forEach((blog, index) => {
+                    const compactTitle = truncateWords(blog.title, 10);
+                    const compactExcerpt = truncateWords(blog.excerpt, 22);
+                    const slide = document.createElement('div');
+                    slide.className = `slide ${index === 0 ? 'active' : ''}`;
+                    slide.innerHTML = `
+                        <div class="slide-content">
+                            <span class="hero-badge">${escapeHtml(blog.category || 'Tax Update')}</span>
+                            <h2>${escapeHtml(compactTitle)}</h2>
+                            <p>${escapeHtml(compactExcerpt)}</p>
+                            <div class="hero-btns">
+                                <a href="blog.html?slug=${encodeURIComponent(blog.slug || '')}" class="btn-primary">Read Full Blog</a>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(slide);
+
+                    const dot = document.createElement('span');
+                    dot.className = `dot ${index === 0 ? 'active' : ''}`;
+                    indicatorContainer.appendChild(dot);
+                });
+
+                // Re-initialize slider logic from script.js if needed
+                if (window.initHeroSlider) window.initHeroSlider();
+            }
+            
+            // Wait for script.js to define libSupabase or global supabase
+            window.addEventListener('load', loadDynamicBlogs);
+        </script>
         
         <!-- Slider Controls -->
         <button class="slider-btn prev-btn"><i class="ph ph-caret-left"></i></button>
@@ -401,3 +474,5 @@
     </div>
 </body>
 </html>
+
+

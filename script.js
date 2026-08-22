@@ -434,55 +434,60 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 9. Hero Slider Logic
-    const slides = document.querySelectorAll('.slide');
-    if (slides.length > 0) {
-        let currentSlide = 0;
-        const nextBtn = document.querySelector('.next-btn');
-        const prevBtn = document.querySelector('.prev-btn');
-        const dots = document.querySelectorAll('.dot');
-        let autoPlayInterval;
+    window.initHeroSlider = function() {
+        const slides = document.querySelectorAll('.slide');
+        if (slides.length > 0) {
+            let currentSlide = 0;
+            const nextBtn = document.querySelector('.next-btn');
+            const prevBtn = document.querySelector('.prev-btn');
+            const dots = document.querySelectorAll('.dot');
+            let autoPlayInterval;
 
-        function showSlide(index) {
-            slides.forEach((slide, i) => {
-                slide.classList.remove('active');
-                if (dots[i]) dots[i].classList.remove('active');
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    if (dots[i]) dots[i].classList.remove('active');
+                });
+                slides[index].classList.add('active');
+                if (dots[index]) dots[index].classList.add('active');
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            function startAutoPlay() {
+                if (autoPlayInterval) clearInterval(autoPlayInterval);
+                autoPlayInterval = setInterval(nextSlide, 7000);
+            }
+
+            function resetAutoPlay() {
+                clearInterval(autoPlayInterval);
+                startAutoPlay();
+            }
+
+            if (nextBtn) nextBtn.onclick = () => { nextSlide(); resetAutoPlay(); };
+            if (prevBtn) prevBtn.onclick = () => { prevSlide(); resetAutoPlay(); };
+            
+            dots.forEach((dot, index) => {
+                dot.onclick = () => {
+                    currentSlide = index;
+                    showSlide(currentSlide);
+                    resetAutoPlay();
+                };
             });
-            slides[index].classList.add('active');
-            if (dots[index]) dots[index].classList.add('active');
-        }
 
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % slides.length;
-            showSlide(currentSlide);
-        }
-
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-            showSlide(currentSlide);
-        }
-
-        function startAutoPlay() {
-            autoPlayInterval = setInterval(nextSlide, 7000);
-        }
-
-        function resetAutoPlay() {
-            clearInterval(autoPlayInterval);
             startAutoPlay();
         }
+    };
 
-        if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetAutoPlay(); });
-        if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetAutoPlay(); });
-        
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                currentSlide = index;
-                showSlide(currentSlide);
-                resetAutoPlay();
-            });
-        });
-
-        startAutoPlay();
-    }
+    window.initHeroSlider();
 
 });
 
@@ -547,8 +552,8 @@ const magneticButtons = document.querySelectorAll('.btn-primary');
 magneticButtons.forEach(btn => {
     btn.addEventListener('mousemove', function(e) {
         const position = btn.getBoundingClientRect();
-        const x = e.pageX - position.left - position.width / 2;
-        const y = e.pageY - position.top - position.height / 2;
+        const x = e.clientX - position.left - position.width / 2;
+        const y = e.clientY - position.top - position.height / 2;
         
         btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
     });

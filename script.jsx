@@ -89,7 +89,7 @@ function computeTax(inp, regime) {
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    HELPERS
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-const fmt  = n => "â‚¹" + Math.round(n).toLocaleString("en-IN");
+const fmt  = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const fmtL = n => n >= 100000 ? (n/100000).toFixed(1)+"L" : (n/1000).toFixed(0)+"K";
 const pct  = n => n.toFixed(2) + "%";
 
@@ -104,11 +104,11 @@ function Field({ label, value, onChange, hint, max }) {
         color: focused ? C.goldLight : C.muted, textTransform:"uppercase", marginBottom:5,
         fontFamily: C.sans, transition:"color 0.2s" }}>
         {label}
-        {max && <span style={{ color:C.dimmed, fontWeight:400, textTransform:"none" }}> Â· max {fmt(max)}</span>}
+        {max && <span style={{ color:C.dimmed, fontWeight:400, textTransform:"none" }}> · max {fmt(max)}</span>}
       </label>
       <div style={{ position:"relative" }}>
         <span style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)",
-          color: focused ? C.gold : C.muted, fontWeight:700, fontSize:14, transition:"color 0.2s" }}>â‚¹</span>
+          color: focused ? C.gold : C.muted, fontWeight:700, fontSize:14, transition:"color 0.2s" }}>₹</span>
         <input type="number" value={value || ""} onChange={e => onChange(Number(e.target.value))}
           onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} placeholder="0"
           style={{ width:"100%", padding:"10px 12px 10px 28px",
@@ -168,7 +168,7 @@ function RegimeCard({ result, regime, isBetter }) {
             {regime === "old" ? "Old Regime" : "New Regime"}
           </p>
           <p style={{ margin:"2px 0 0", fontSize:10, color:C.muted, fontFamily:C.sans }}>
-            FY 2024â€“25 Â· {regime === "old" ? "With Deductions" : "Simplified Slabs"}
+            FY 2024–25 · {regime === "old" ? "With Deductions" : "Simplified Slabs"}
           </p>
         </div>
         {isBetter && (
@@ -245,7 +245,7 @@ function SlabTable({ taxable, regime }) {
               <tr key={i} style={{ background: active ? (i%2===0 ? C.card : C.surface) : C.bg,
                 opacity: active ? 1 : 0.35, transition:"opacity 0.2s" }}>
                 <td style={{ padding:"8px 14px", color:C.muted, fontFamily:C.sans }}>
-                  {fmt(f)} â€“ {to===Infinity ? "Above" : fmt(to)}
+                  {fmt(f)} – {to===Infinity ? "Above" : fmt(to)}
                 </td>
                 <td style={{ padding:"8px 14px", textAlign:"right",
                   color:rateColor(r), fontWeight:700, fontFamily:C.mono }}>{r}%</td>
@@ -377,7 +377,7 @@ function App() {
               color:C.gold, textTransform:"uppercase", fontFamily:C.sans }}>Income Details</p>
             <span style={{ fontSize:9, background:C.goldFaint, color:C.gold,
               border:`1px solid ${C.goldDim}`, padding:"2px 8px", borderRadius:10,
-              fontFamily:C.sans, fontWeight:700 }}>FY 2024â€“25</span>
+              fontFamily:C.sans, fontWeight:700 }}>FY 2024–25</span>
           </div>
 
           <Field label="Annual Gross Salary" value={inp.grossSalary} onChange={set("grossSalary")}
@@ -385,11 +385,11 @@ function App() {
           <Field label="Other Income" value={inp.otherIncome} onChange={set("otherIncome")}
             hint="Interest, rent, freelance, capital gains" />
 
-          <Divider label="Deductions â€” Old Regime Only" />
+          <Divider label="Deductions — Old Regime Only" />
 
           <Field label="Section 80C" value={inp.d80C} onChange={set("d80C")}
             hint="PF, ELSS, LIC, PPF, home loan principal" max={150000} />
-          <Field label="Section 80D â€” Health" value={inp.d80D} onChange={set("d80D")}
+          <Field label="Section 80D — Health" value={inp.d80D} onChange={set("d80D")}
             hint="Medical insurance premiums" max={75000} />
           <Field label="HRA Exemption" value={inp.hra} onChange={set("hra")}
             hint="House Rent Allowance received" />
@@ -402,8 +402,8 @@ function App() {
             background:C.goldFaint, borderRadius:8, border:`1px solid ${C.goldDim}` }}>
             <p style={{ fontSize:9, color:C.goldDim, lineHeight:1.8, fontFamily:C.sans }}>
               Standard deduction auto-applied:<br/>
-              <strong style={{ color:C.gold }}>â‚¹75,000</strong> â€” New Regime &nbsp;Â·&nbsp;
-              <strong style={{ color:C.gold }}>â‚¹50,000</strong> â€” Old Regime
+              <strong style={{ color:C.gold }}>₹75,000</strong> — New Regime &nbsp;·&nbsp;
+              <strong style={{ color:C.gold }}>₹50,000</strong> — Old Regime
             </p>
           </div>
 
@@ -427,7 +427,7 @@ function App() {
               Tax Regime Comparison.
             </h1>
             <p style={{ marginTop:4, fontSize:11, color:C.muted, fontFamily:C.sans }}>
-              Old vs New Regime Â· FY 2024â€“25 (AY 2025â€“26) Â· India
+              Old vs New Regime · FY 2024–25 (AY 2025–26) · India
             </p>
           </div>
 
@@ -542,7 +542,7 @@ function App() {
                       <p style={{ fontSize:12, fontWeight:700, color:accent,
                         letterSpacing:"0.08em", textTransform:"uppercase",
                         fontFamily:C.sans, margin:0 }}>
-                        {r==="old" ? "Old Regime" : "New Regime"} â€” Computation
+                        {r==="old" ? "Old Regime" : "New Regime"} — Computation
                       </p>
                     </div>
                     <div style={{ padding:"14px 18px" }}>
@@ -574,13 +574,13 @@ function App() {
                 borderRadius:14, padding:"18px 16px", marginBottom:14 }}>
                 <p style={{ fontSize:9, fontWeight:700, color:C.muted, letterSpacing:"0.1em",
                   textTransform:"uppercase", marginBottom:16, fontFamily:C.sans }}>
-                  Old vs New â€” Side-by-Side Overview
+                  Old vs New — Side-by-Side Overview
                 </p>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={barData} barGap={6} barCategoryGap="28%">
                     <XAxis dataKey="name" tick={{ fill:C.muted, fontSize:10, fontFamily:C.sans }}
                       axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={v => "â‚¹"+fmtL(v)}
+                    <YAxis tickFormatter={v => "₹"+fmtL(v)}
                       tick={{ fill:C.muted, fontSize:10, fontFamily:C.sans }}
                       axisLine={false} tickLine={false} />
                     <Tooltip content={<ChartTip />} />
@@ -593,8 +593,8 @@ function App() {
 
               <div style={{ display:"flex", gap:14, flexWrap:"wrap" }}>
                 {[
-                  { title:"Old Regime â€” Tax vs In-Hand", data:pieOld },
-                  { title:"New Regime â€” Tax vs In-Hand", data:pieNew },
+                  { title:"Old Regime — Tax vs In-Hand", data:pieOld },
+                  { title:"New Regime — Tax vs In-Hand", data:pieNew },
                 ].map(({ title, data }) => (
                   <div key={title} style={{ flex:1, minWidth:220, background:C.card,
                     border:`1px solid ${C.border}`, borderRadius:14, padding:"16px" }}>
@@ -654,11 +654,11 @@ function App() {
               <div style={{ display:"flex", gap:12, flexWrap:"wrap" }}>
                 {[
                   { regime:"old", accent:C.blue, title:"Old Regime Tax Slabs",
-                    slabs:[["Up to â‚¹2.5L","Nil"],["â‚¹2.5L â€“ â‚¹5L","5%"],["â‚¹5L â€“ â‚¹10L","20%"],["Above â‚¹10L","30%"]],
-                    note:"Rebate: full rebate if income â‰¤ â‚¹5L Â· Std. deduction â‚¹50,000" },
+                    slabs:[["Up to ₹2.5L","Nil"],["₹2.5L – ₹5L","5%"],["₹5L – ₹10L","20%"],["Above ₹10L","30%"]],
+                    note:"Rebate: full rebate if income ≤ ₹5L · Std. deduction ₹50,000" },
                   { regime:"new", accent:C.gold, title:"New Regime Tax Slabs",
-                    slabs:[["Up to â‚¹3L","Nil"],["â‚¹3L â€“ â‚¹7L","5%"],["â‚¹7L â€“ â‚¹10L","10%"],["â‚¹10L â€“ â‚¹12L","15%"],["â‚¹12L â€“ â‚¹15L","20%"],["Above â‚¹15L","30%"]],
-                    note:"Rebate: full rebate if income â‰¤ â‚¹7L Â· Std. deduction â‚¹75,000" },
+                    slabs:[["Up to ₹3L","Nil"],["₹3L – ₹7L","5%"],["₹7L – ₹10L","10%"],["₹10L – ₹12L","15%"],["₹12L – ₹15L","20%"],["Above ₹15L","30%"]],
+                    note:"Rebate: full rebate if income ≤ ₹7L · Std. deduction ₹75,000" },
                 ].map(({ accent, title, slabs, note }) => (
                   <div key={title} style={{ flex:1, minWidth:200, background:C.card,
                     border:`1px solid ${C.border}`, borderRadius:12, padding:16 }}>
@@ -684,9 +684,9 @@ function App() {
           {/* Footer */}
           <p style={{ marginTop:28, fontSize:9, color:C.dimmed, textAlign:"center",
             fontFamily:C.sans, letterSpacing:"0.05em", lineHeight:1.8 }}>
-            FOR REFERENCE ONLY Â· Consult a Chartered Accountant for personalised advice Â·
-            4% Health & Education Cess included Â· Surcharge applicable on high incomes<br/>
-            Â© 2026 Amvisors. Â· Premium Accounting & Taxation Services
+            FOR REFERENCE ONLY · Consult a Chartered Accountant for personalised advice ·
+            4% Health & Education Cess included · Surcharge applicable on high incomes<br/>
+            Â© 2026 Amvisors. · Premium Accounting & Taxation Services
           </p>
         </main>
       </div>
